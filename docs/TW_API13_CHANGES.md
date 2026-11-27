@@ -15,19 +15,23 @@ None. The branch is the upstream base unchanged. It carries no localization or b
 
 ## Build and package
 
-`$DALAMUD_HOME` (machine-local environment variable) points at the Taiwan Dalamud API 13 injector directory. The commands pass it as a command-scoped reference root.
+`$DALAMUD_HOME` (machine-local environment variable) points at the Taiwan Dalamud API 13 injector directory. The commands pass it explicitly as `DalamudLibPath`.
+
+Build command, run from the repository root:
 
 ```bash
-DALAMUD_LIB_PATH="${DALAMUD_HOME}\\"
-dotnet restore Honorific.csproj --locked-mode "-p:DalamudLibPath=${DALAMUD_LIB_PATH}" --nologo
-dotnet build Honorific.csproj -c Release --no-restore "-p:DalamudLibPath=${DALAMUD_LIB_PATH}" --nologo
+dotnet restore Honorific.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build Honorific.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified (date: Not recorded):
+Last verified build: 2026-11-27, commit `10a844238`:
 
+- `DalamudApiLevel`: 13.
+- `AssemblyVersion`: 1.7.1.2.
 - Package: `bin/Release/Honorific/latest.zip`.
-- `DalamudApiLevel`: 13 (the packaged `Honorific.json` must report it).
-- `AssemblyVersion`: Not recorded. The base's `Honorific.csproj` sets `Version` 1.7.1.2.
+- `latest.zip` SHA-256: `7b9845c0e56e5be12232603072abbbe92c34bad381b6babab7c97c30850e6bdf`.
+
+The base's `Honorific.csproj` sets `Version` 1.7.1.2, which the manifest `AssemblyVersion` matches. The packaged `Honorific.json` must report `DalamudApiLevel` 13.
 
 ## Runtime verification
 
