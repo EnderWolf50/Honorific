@@ -2,7 +2,7 @@
 
 ## Lineage
 
-- Upstream: <https://github.com/Caraxi/Honorific> (remote `origin`, default branch `master`). Local `master` tracks it directly.
+- Upstream: <https://github.com/Caraxi/Honorific> (remote `upstream`, default branch `master`). The fork is remote `origin`. Local `master` tracks `upstream/master` directly.
 - Base: `9364d4c0851b6e46b792350bfaa5551b15721e0c` ("Fix command application of animated titles", 2025-12-10). No tag; `git describe` gives `1.4.1.0-53-g9364d4c`. At this commit `Honorific.csproj` uses `Dalamud.NET.Sdk/13.1.0`, `net9.0-windows`, `Version` `1.7.1.2`, and lockfile restore.
 - Evidence: the next upstream commit moving `Dalamud.NET.Sdk` is `a74dc0d020a951e77dfe672aa146ede317b8556e` ("Update for 7.4", 2025-12-18), whose first parent is the base. It moves the SDK from `13.1.0` to `14.0.0` and the target framework from `net9.0-windows` to `net10.0-windows`.
 - Submodules: none.
