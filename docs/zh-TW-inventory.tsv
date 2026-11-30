@@ -11,7 +11,7 @@ b218cc0d35	ClassJobRole.cs	17	translate	P1	Ranged Physical DPS	!DPS=單位傷害
 570618caaa	ConfigWindow.cs	66	preserve	-	{0}			
 3a11fe267e	ConfigWindow.cs	70	preserve	-	{0}##{1}			
 16f3d0ce77	ConfigWindow.cs	80	translate	P1	Remove '{0} @ {1}' from Config		從設定中移除「{0} @ {1}」	
-9ff803df8b	ConfigWindow.cs	88	translate	P1	Identify as '{0} @ {1}'		偽裝為「{0} @ {1}」	
+9ff803df8b	ConfigWindow.cs	88	translate	P1	Identify as '{0} @ {1}'		視為「{0} @ {1}」	
 0f83191a99	ConfigWindow.cs	101	translate	P2	[DEBUG] IPC Assignments		[DEBUG] IPC 指派	
 6e31784104	ConfigWindow.cs	111	preserve	-	{0}			
 c400c13a43	ConfigWindow.cs	138	internal-id	-	character_select			
@@ -350,7 +350,7 @@ fa40265e17	Gradient/GradientBuilder.cs	412	translate	P1	Preview on Self	Self=自
 9cd1ba5278	Gradient/GradientBuilder.cs	432	internal-id	-				
 1ac221b536	Gradient/GradientBuilder.cs	438	preserve	-	@ {0}%			
 702067e00d	Gradient/GradientSystem.cs	10	preserve	-	#{0:X2}{1:X2}{2:X2}			
-8e1630c50c	Gradient/GradientSystem.cs	47	translate	P1	Pride Rainbow		彩虹驕傲	wrapped at use: Gradient/GradientSystem.cs:132
+8e1630c50c	Gradient/GradientSystem.cs	47	translate	P1	Pride Rainbow		驕傲彩虹	wrapped at use: Gradient/GradientSystem.cs:132
 2a0b5b8db6	Gradient/GradientSystem.cs	47	preserve	-	5AMD6RsC7TMC8ksB92MB/HsA/5EA/6IA/7IA/8MA/9QA/+UA5+MEutAKjr0RYaoYNZYeCIMlAHlFAG9rAGaRAF23AFTdAkv9FkXnKj/RPjm8UjOmZi2QcymCcymCcymCcymCcymCcymCZi2QUjOmPjm8Kj/RFkXnAkv9AFTdAF23AGaRAG9rAHlFCIMlNZYeYaoYjr0RutAK5+ME/+UA/9QA/8MA/7IA/6IA/5EA/HsA92MB8ksB7TMC6RsC5AMD			base64 gradient data
 30046ed3c9	Gradient/GradientSystem.cs	48	translate	P1	Transgender		跨性別	wrapped at use: Gradient/GradientSystem.cs:132
 1413fc56c2	Gradient/GradientSystem.cs	48	preserve	-	W876b8nygsXplsDhqbvYvbfQ0LLI5K2/9aq59rXC+MDL+cvU+tbd/OHm/ezv/vf4//z9/fH0/Obr+9zi+tHZ+MbQ97vH9rC+7qu72q/Ex7TMs7nUn77djMLleMftZcz2Zcz2eMftjMLln77ds7nUx7TM2q/E7qu79rC+97vH+MbQ+tHZ+9zi/Obr/fH0//z9/vf4/ezv/OHm+tbd+cvU+MDL9rXC9aq55K2/0LLIvbfQqbvYlsDhgsXpb8nyW876			base64 gradient data
@@ -368,7 +368,7 @@ a306cd3146	Gradient/GradientSystem.cs	53	preserve	-	AAD/AAD1AADrAADhAADXAADMAADC
 fe2793b674	Gradient/GradientSystem.cs	54	preserve	-	//8A9fUA6+sA4eEA19cAzMwAwsIAuLgArq4ApKQAmpoAkJAAhoYAe3sAcXEAZ2cAXV0AU1MASUkAPz8ANTUAKysAICAAFhYADAwAAgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIADAwAFhYAICAAKioANTUAPz8ASUkAU1MAXV0AZ2cAcXEAe3sAhoYAkJAAmpoApKQArq4AuLgAwsIAzMwA19cA4eEA6+sA9fUA//8A			
 6224dccf70	Gradient/GradientSystem.cs	55	translate	P1	Black & Green		黑綠	wrapped at use: Gradient/GradientSystem.cs:132
 444ab8d434	Gradient/GradientSystem.cs	55	preserve	-	AP8AAPUAAOsAAOEAANcAAMwAAMIAALgAAK4AAKQAAJoAAJAAAIYAAHsAAHEAAGcAAF0AAFMAAEkAAD8AADUAACsAACAAABYAAAwAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAwAABYAACAAACoAADUAAD8AAEkAAFMAAF0AAGcAAHEAAHsAAIYAAJAAAJoAAKQAAK4AALgAAMIAAMwAANcAAOEAAOsAAPUAAP8A			
-ef3acfc390	Gradient/GradientSystem.cs	56	translate	P1	Black & Pink	Pink=粉色#Addon:1533:0	黑粉色	wrapped at use: Gradient/GradientSystem.cs:132
+ef3acfc390	Gradient/GradientSystem.cs	56	translate	P1	Black & Pink	!Pink=粉色#Addon:1533:0	黑粉	wrapped at use: Gradient/GradientSystem.cs:132
 a0652490d5	Gradient/GradientSystem.cs	56	preserve	-	/wD/9QD16wDr4QDh1wDXzADMwgDCuAC4rgCupACkmgCakACQhgCGewB7cQBxZwBnXQBdUwBTSQBJPwA/NQA1KwArIAAgFgAWDAAMAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgACDAAMFgAWIAAgKgAqNQA1PwA/SQBJUwBTXQBdZwBncQBxewB7hgCGkACQmgCapACkrgCuuAC4wgDCzADM1wDX4QDh6wDr9QD1/wD/			
 bda846373f	Gradient/GradientSystem.cs	57	translate	P1	Black & Cyan		黑青	wrapped at use: Gradient/GradientSystem.cs:132
 507dfd5433	Gradient/GradientSystem.cs	57	preserve	-	AP//APX1AOvrAOHhANfXAMzMAMLCALi4AK6uAKSkAJqaAJCQAIaGAHt7AHFxAGdnAF1dAFNTAElJAD8/ADU1ACsrACAgABYWAAwMAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICAAwMABYWACAgACoqADU1AD8/AElJAFNTAF1dAGdnAHFxAHt7AIaGAJCQAJqaAKSkAK6uALi4AMLCAMzMANfXAOHhAOvrAPX1AP//			base64 gradient data
