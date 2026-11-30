@@ -329,7 +329,7 @@ ef620b66e6	Gradient/GradientBuilder.cs	157	internal-id	-	GradientBuilder
 4218279978	Gradient/GradientBuilder.cs	159	translate	P1	Spread		均分	
 4317967a9d	Gradient/GradientBuilder.cs	171	translate	P1	Mode		模式	
 b83de6d52a	Gradient/GradientBuilder.cs	229	preserve	-	@ {0}%			
-e496899177	Gradient/GradientBuilder.cs	266	translate	P1	Delete Node		刪除節點	
+e496899177	Gradient/GradientBuilder.cs	266	translate	P1	Delete Node	!node=採集點#glossary	刪除節點	
 7159f6a1ba	Gradient/GradientBuilder.cs	272	translate	P1	Position		位置	
 2aca54d06c	Gradient/GradientBuilder.cs	272	preserve	-	%.1f			
 6c0eba36c8	Gradient/GradientBuilder.cs	276	translate	P1	Colour		顏色	
