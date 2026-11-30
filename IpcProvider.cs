@@ -129,11 +129,11 @@ public static class IpcProvider {
         
         
         if (lastTitleData == null) {
-            ImGui.TextWrapped("No Reported Data");
+            ImGui.TextWrapped(Loc.T("No Reported Data"));
             return;
         }
 
-        if (ImGui.TreeNode("Reported IPC Data")) {
+        if (ImGui.TreeNode(Loc.T("Reported IPC Data"))) {
             Util.ShowObject(lastTitleData);
             ImGui.TreePop();
         }

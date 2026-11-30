@@ -11,7 +11,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged. It carries no localization or behavior changes.
+- Traditional Chinese (Taiwan) interface localization: added `Loc.cs`, embedded `Localization/zh-TW.json` (214 catalog entries) in `Honorific.csproj`, recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped player-facing UI, tooltip, warning, and chat strings in `Plugin.cs`, `ConfigWindow.cs`, `CharacterConfig.cs`, `CustomTitle.cs`, `IpcProvider.cs`, `PerformanceMonitors.cs`, `Gradient/GradientBuilder.cs`, and `Gradient/GradientSystem.cs` with `Loc.T`/`Loc.F` (active only when Dalamud's `UiLanguage == "tw"`, falling back to English otherwise). Hard-coded the manifest `Punchline` and `Description` in `Honorific.json`.
 
 ## Build and package
 
@@ -42,6 +42,7 @@ Pending in the Taiwan client:
 - Load and reload Honorific.
 - The configuration UI opens, and stored titles render on nameplates and inspection views.
 - The plugin commands, including animated-title and gradient behavior, against live client objects.
+- With Dalamud language set to `tw`, open `/honorific` and verify the configuration window (options, character title table, condition/location/gradient pickers, tooltips, warnings) and `/honorific` chat output display in Traditional Chinese; then switch Dalamud to English and verify the UI and chat output revert to English.
 
 ## Rebase policy
 

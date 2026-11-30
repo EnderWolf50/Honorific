@@ -126,4 +126,11 @@ public static class GradientSystem {
 
         return style;
     }
+
+    public static string GetDisplayName(GradientStyle style) {
+        if (style.ColourSet is int idx && idx >= 0 && idx < ColourSets.Count) {
+            return $"{Loc.T(ColourSets[idx].Name)} ({Loc.T(style.AnimationStyle.ToString())})";
+        }
+        return style.Name;
+    }
 }

@@ -1,0 +1,532 @@
+id	file	line	state	priority	en	terms	zh	note
+89d378dba6	CharacterConfig.cs	34	parser	-	meta:all			
+efd06bd163	CharacterConfig.cs	35	parser	-	meta:default			
+8a3445ed24	CharacterConfig.cs	36	parser	-	regex:			
+b68840e1bc	CharacterConfig.cs	41	translate	P0	Error processing regex search. {0}		處理正規表達式搜尋時發生錯誤。{0}	
+07c9e2faba	CharacterConfig.cs	41	preserve	-	Honorific			
+e153e3e373	ClassJobRole.cs	11	translate	P1	Crafter / Gatherer	Crafter=能工巧匠#Addon:1294:0;Gatherer=大地使者#Addon:1295:0	能工巧匠 / 大地使者	
+2803f7f6e6	ClassJobRole.cs	14	translate	P1	Melee DPS	Melee DPS=近戰職業#Addon:1084:0	近戰職業	
+b218cc0d35	ClassJobRole.cs	17	translate	P1	Ranged Physical DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程物理職業	game term Physical Ranged DPS=遠程物理職業#Addon:1085:0
+87eb9415d0	ClassJobRole.cs	20	translate	P1	Ranged Magical DPS	Magical=魔法#Addon:13101:0;!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程魔法職業	game term Magical Ranged DPS=遠程魔法職業#Addon:1086:0
+570618caaa	ConfigWindow.cs	66	preserve	-	{0}			
+3a11fe267e	ConfigWindow.cs	70	preserve	-	{0}##{1}			
+16f3d0ce77	ConfigWindow.cs	80	translate	P1	Remove '{0} @ {1}' from Config		從設定中移除「{0} @ {1}」	
+9ff803df8b	ConfigWindow.cs	88	translate	P1	Identify as '{0} @ {1}'		偽裝為「{0} @ {1}」	
+0f83191a99	ConfigWindow.cs	101	translate	P2	[DEBUG] IPC Assignments		[DEBUG] IPC 指派	
+6e31784104	ConfigWindow.cs	111	preserve	-	{0}			
+c400c13a43	ConfigWindow.cs	138	internal-id	-	character_select			
+9932de8642	ConfigWindow.cs	144	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知 World#{0}	
+01d06c69a2	ConfigWindow.cs	145	translate	P1	Current Identity:		目前身分：	
+94b8159216	ConfigWindow.cs	147	translate	P1	Reset		重設	
+a71ab199a5	ConfigWindow.cs	151	preserve	-	\t{0}\n\t\t@ {1}			
+21f0e5070c	ConfigWindow.cs	177	translate	P1	Add current character		新增目前角色	
+d5198f1125	ConfigWindow.cs	185	translate	P1	Add targeted character		新增目標角色	
+cee1d0fdb4	ConfigWindow.cs	194	translate	P1	Plugin Options	plugin=插件#glossary	插件選項	
+3c56d86595	ConfigWindow.cs	200	translate	P1	Support	!Support=服務#Addon:1133:0	贊助	
+43a17c60a5	ConfigWindow.cs	201	preserve	-	https://ko-fi.com/Caraxi			
+762fd96bbd	ConfigWindow.cs	204	translate	P1	Support on Ko-fi	!Support=服務#Addon:1133:0	在 Ko-fi 上贊助	
+524e0c0708	ConfigWindow.cs	214	internal-id	-	character_view			
+aff5f2b582	ConfigWindow.cs	238	translate	P0	The title of this character is currently hidden by the game options:\n\t{0} / {1}	!the Game=遊戲開始#Action:8961:0	此角色的稱號目前已被遊戲選項隱藏：\n\t{0} / {1}	
+ee10088dfb	ConfigWindow.cs	242	internal-id	-	warning			
+9dd07c1038	ConfigWindow.cs	243	preserve	-	{0}			
+cce0d53fba	ConfigWindow.cs	252	translate	P2	DEBUG INFO		除錯資訊	
+cba52d7c37	ConfigWindow.cs	255	translate	P2	Active Object: {0}	!Object=對象#Addon:1216:0	作用中物件：{0}	
+b4b9761a50	ConfigWindow.cs	263	translate	P2	NamePlateStruct: [{0:X}] for {1:X8}		名牌結構：[{0:X}] 對應 {1:X8}	glossary: nameplate=名牌
+86b7d63bae	ConfigWindow.cs	264	preserve	-	{0:X}			
+5f8be15d78	ConfigWindow.cs	269	translate	P2	Current Title:	Current Title=目前稱號#Addon:1482:0	目前稱號：	
+d1729349ee	ConfigWindow.cs	271	preserve	-	{0}			
+a321ca7611	ConfigWindow.cs	275	translate	P2	Displayed Title:		顯示的稱號：	
+da3669f5fc	ConfigWindow.cs	277	translate	P2	According to Dalamud		依據 Dalamud	
+1ae0212410	ConfigWindow.cs	280	preserve	-	{0}			
+f67ab1016a	ConfigWindow.cs	282	translate	P2	Title is Hidden	!Hidden=隱藏資源#Addon:627:0	稱號已隱藏	
+5a6f082a4a	ConfigWindow.cs	288	translate	P2	Expected Title:		預期稱號：	
+b2b8c9882a	ConfigWindow.cs	290	preserve	-	{0}			
+43a82ea6df	ConfigWindow.cs	292	translate	P2	Titles Match?: {0}	Titles=稱號#Addon:1480:0	稱號是否相符？：{0}	
+b461a75497	ConfigWindow.cs	295	preserve	-	/			
+acdb560d65	ConfigWindow.cs	297	preserve	-	{0}			
+fda89480d2	ConfigWindow.cs	303	translate	P2	Title not currently visible.		目前無法看見稱號。	
+5af053ec78	ConfigWindow.cs	308	translate	P2	Character is not currently in world.	Character=角色#Addon:230:0;!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	角色目前不在場景中。	
+61061358d2	ConfigWindow.cs	315	translate	P1	This character's title is currently assigned by another plugin.	plugin=插件#glossary	此角色的稱號目前正由另一個插件指派。	
+552f2488fd	ConfigWindow.cs	316	translate	P2	Clear IPC Assignment		清除 IPC 指派	
+0132ea0524	ConfigWindow.cs	322	internal-id	-	TitlesTable			
+1c0422463d	ConfigWindow.cs	323	internal-id	-				
+5effc5102f	ConfigWindow.cs	324	translate	P1	Title	Title=稱號#Addon:790:0	稱號	
+fb3fffd72e	ConfigWindow.cs	325	translate	P1	Prefix		前綴	
+fbc7f96c3a	ConfigWindow.cs	327	translate	P1	Colour		顏色	
+641ffa670b	ConfigWindow.cs	328	translate	P1	Glow		發光	
+a0ae0ced6e	ConfigWindow.cs	330	internal-id	-				
+754e98aeba	ConfigWindow.cs	346	translate	P1	Export Titles to Clipboard	Titles=稱號#Addon:1480:0	匯出稱號至剪貼簿	
+1512e1eb11	ConfigWindow.cs	357	translate	P1	Import Titles from Clipboard	Titles=稱號#Addon:1480:0	從剪貼簿匯入稱號	
+747bd70a53	ConfigWindow.cs	389	log	-	Error decoding clipboard text			
+4a4fa4da17	ConfigWindow.cs	396	translate	P1	Hold SHIFT to import titles, keeping existing titles.	Hold=按住#Addon:7793:0	按住 SHIFT 以匯入稱號並保留現有稱號。	
+b925c4ac37	ConfigWindow.cs	397	translate	P1	Hold CTRL and ALT to import titles, replacing existing titles.	Hold=按住#Addon:7793:0	按住 CTRL 與 ALT 以匯入稱號並取代現有稱號。	
+a3bc299aca	ConfigWindow.cs	404	translate	P1	Honorific Options		Honorific 選項	
+6b0b0205bd	ConfigWindow.cs	407	translate	P1	Display Coloured Titles	Titles=稱號#Addon:1480:0	顯示彩色稱號	
+7ff1236138	ConfigWindow.cs	408	translate	P1	Allow title animations		允許稱號動畫	
+e7acdd9a8c	ConfigWindow.cs	409	translate	P1	Display titles in 'Examine' window.	Examine=查看#Addon:58:0	在「查看」視窗中顯示稱號。	
+0b1fc56f9c	ConfigWindow.cs	410	translate	P1	Display preview in config window.	!Display Preview=佈置時進行預覽#Addon:6839:0;!Display Preview=佈置前進行預覽#Addon:15538:0	在設定視窗中顯示預覽。	
+eacdd0cceb	ConfigWindow.cs	411	translate	P1	Attempt to reduce nameplate flashing		嘗試減少名牌閃爍	glossary: nameplate=名牌
+b369a54ddc	ConfigWindow.cs	413	internal-id	-	##HideVanillaAll			
+d7d4bd5ab6	ConfigWindow.cs	424	translate	P1	Hide Vanilla Titles	Titles=稱號#Addon:1480:0	隱藏原生稱號	glossary: vanilla=原生
+7cde1f6970	ConfigWindow.cs	425	translate	P1	Self	Self=自己#Addon:3991:0	自己	
+104666ae1a	ConfigWindow.cs	426	translate	P1	Party Members	Party Members=小隊隊員#Addon:960:0	小隊隊員	
+3256e04c33	ConfigWindow.cs	427	translate	P1	Alliance Members	Alliance Members=團隊隊員#Addon:2051:0	團隊隊員	
+3131de9335	ConfigWindow.cs	428	translate	P1	Friends	Friends=好友#Addon:2941:0	好友	
+09f0b342e0	ConfigWindow.cs	429	translate	P1	Other Players	Other Players=其他玩家#Addon:7979:0	其他玩家	
+2d55c339fc	ConfigWindow.cs	435	translate	P1	Hides titles that were not set by honorific.		隱藏非由 Honorific 設定的稱號。	
+ef0303e326	ConfigWindow.cs	436	translate	P1	Hide {0} and {1} from honorific titles.		隱藏 Honorific 稱號中的{0}與{1}。	workaround for lint.py CJK check on 《》
+0fb7dd532d	ConfigWindow.cs	436	preserve	-	《			
+db9c203117	ConfigWindow.cs	436	preserve	-	》			
+c47031d10e	ConfigWindow.cs	437	translate	P1	Hide Ko-fi Support button	!Support=服務#Addon:1133:0	隱藏 Ko-fi 贊助按鈕	
+c0f3f3fabf	ConfigWindow.cs	438	translate	P1	Supporter Options		贊助者選項	
+972b292453	ConfigWindow.cs	440	translate	P1	Supporting me on Ko-fi will allow access to extra features within honorific. I can make no guarantee these features will remain available, but I will do my best.		在 Ko-fi 上贊助我即可使用 Honorific 中的額外功能。我無法保證這些功能會一直維持可用，但我會盡力而為。	
+177d8ddc59	ConfigWindow.cs	441	translate	P1	Support Caraxi on Ko-Fi	!Support=服務#Addon:1133:0	在 Ko-Fi 上贊助 Caraxi	
+9ea4effebf	ConfigWindow.cs	442	preserve	-	https://ko-fi.com/Caraxi			
+f623f73b85	ConfigWindow.cs	448	translate	P1	Tick this box to enable supporter only features		勾選此方塊以啟用贊助者專屬功能	
+3d553b9b4f	ConfigWindow.cs	457	translate	P2	[DEBUG] Open config window on startup		[DEBUG] 啟動時開啟設定視窗	
+844248ad7c	ConfigWindow.cs	460	translate	P2	Debugging		除錯	
+a220209f34	ConfigWindow.cs	466	translate	P2	Test SET IPC for '{0}'		測試對「{0}」呼叫 SET IPC	
+5ac1c8b740	ConfigWindow.cs	467	preserve	-	Honorific.SetCharacterTitle			
+7e7b540359	ConfigWindow.cs	467	preserve	-	Test Title			IPC debug test payload
+b82d259262	ConfigWindow.cs	470	translate	P2	Test SET IPC for '{0}' with Gradient		測試對「{0}」呼叫含漸層的 SET IPC	
+dad836d2d7	ConfigWindow.cs	471	preserve	-	Honorific.SetCharacterTitle			
+8e0e2712c2	ConfigWindow.cs	471	preserve	-	Test Title			IPC debug test payload
+436676ba29	ConfigWindow.cs	474	translate	P2	Test SET IPC for '{0}' with Old Gradient		測試對「{0}」呼叫含舊版漸層的 SET IPC	
+697acb82e3	ConfigWindow.cs	475	preserve	-	Honorific.SetCharacterTitle			
+b3ea74f062	ConfigWindow.cs	475	preserve	-	Test Title			IPC debug test payload
+8a6ddf9047	ConfigWindow.cs	478	translate	P2	Test CLEAR IPC for '{0}'		測試對「{0}」呼叫 CLEAR IPC	
+203fdd6478	ConfigWindow.cs	479	preserve	-	Honorific.ClearCharacterTitle			
+7ac742f1b7	ConfigWindow.cs	489	internal-id	-	nameplates			
+5c6807b19c	ConfigWindow.cs	491	translate	P2	Index		索引	
+1f0b3539a0	ConfigWindow.cs	492	preserve	-	ObjectID			
+8afbcf6487	ConfigWindow.cs	493	translate	P2	Name		名稱	
+ee60c5646b	ConfigWindow.cs	494	translate	P2	Title	Title=稱號#Addon:790:0	稱號	
+4ba988afe7	ConfigWindow.cs	495	translate	P2	Data		資料	
+58cf9a103f	ConfigWindow.cs	505	internal-id	-	namePlateInfo_{0}			
+cb1d725d90	ConfigWindow.cs	508	preserve	-	{0:00}			
+359b1bdbe7	ConfigWindow.cs	510	preserve	-	{0:X8}:{1:X2}			
+d7f192371f	ConfigWindow.cs	513	preserve	-	{0}			
+d8294e9fa3	ConfigWindow.cs	516	preserve	-	{0}			
+1720f5d515	ConfigWindow.cs	522	translate	P2	No Object	!Object=對象#Addon:1216:0	無物件	
+01149fdb9a	ConfigWindow.cs	538	translate	P1	Commands	Commands=指令#Addon:10462:0	指令	
+d2a71329ce	ConfigWindow.cs	541	translate	P1	Toggle Titles	Titles=稱號#Addon:1480:0	切換稱號	
+c1e44f0a35	ConfigWindow.cs	544	preserve	-	/honorific title			
+631cf53024	ConfigWindow.cs	546	preserve	-	 <enable|disable|toggle>			command syntax argument
+30e03ad666	ConfigWindow.cs	547	translate	P1	Any one of Enable, Disable, or Toggle		Enable、Disable 或 Toggle 任一項	
+fd1d2b6eff	ConfigWindow.cs	549	preserve	-	 <title>			command syntax argument
+fe2bf85b0f	ConfigWindow.cs	550	translate	P1	Any configured title on the active character.\nIf multiple titles are configured with the same text, only the first listed will be used.\n\nA titles Unique ID may also be used, which can be obtained by right clicking the enable checkbox.	!The First=第一世界#PlaceName:3701:0;!Unique=珍稀#Addon:393:0;!Unique=彰顯個性#Addon:16858:0;!ID=編號#Addon:1897:0	目前角色已設定的任何稱號。\n若有多個稱號使用相同文字，將只會套用清單中的第一個。\n\n也可以使用稱號的唯一 ID，右鍵點擊啟用核取方塊即可取得。	
+801b5a22cd	ConfigWindow.cs	554	translate	P1	Enable, Disable, or Toggle a title on the current character.		啟用、停用或切換目前角色的稱號。	
+d15cb91956	ConfigWindow.cs	558	translate	P1	Forced Titles	Titles=稱號#Addon:1480:0	強制稱號	
+2495f52939	ConfigWindow.cs	564	preserve	-	/honorific force set			
+8aef5b4119	ConfigWindow.cs	566	preserve	-	 <title>			command syntax argument
+aceb3a3e38	ConfigWindow.cs	567	translate	P1	Title Text		稱號文字	
+90bca474cd	ConfigWindow.cs	569	preserve	-	 | 			
+049d89b9cc	ConfigWindow.cs	571	preserve	-	[prefix|suffix]			command syntax argument
+24203718c5	ConfigWindow.cs	572	translate	P1	(Optional) Prefix or Suffix\nSets the title to prefix or suffix position.	!Sets=成套商品#Addon:14626:0	（選用）前綴或後綴\n將稱號設定為前綴或後綴位置。	
+9ff921953a	ConfigWindow.cs	574	preserve	-	 | 			
+5dc96a02d1	ConfigWindow.cs	576	preserve	-	#<HexColor>			command syntax argument
+997faf1f5c	ConfigWindow.cs	577	translate	P1	(Optional) #RRGGBB hex colour code for the main colour of the title.		（選用）用於稱號主要顏色的 #RRGGBB 十六進位色碼。	
+c31ed81fff	ConfigWindow.cs	579	preserve	-	 | 			
+f11be2bc3c	ConfigWindow.cs	581	preserve	-	#<HexGlow>			command syntax argument
+c3d16fa542	ConfigWindow.cs	582	translate	P1	(Optional) #RRGGBB hex colour code for the glow colour of the title.\nCan only be used if the main colour is set.		（選用）用於稱號發光顏色的 #RRGGBB 十六進位色碼。\n僅在已設定主要顏色時才能使用。	
+3351049d9b	ConfigWindow.cs	584	preserve	-	/honorific force clear			
+fb98c4cffb	ConfigWindow.cs	588	translate	P1	Sets a title that will override all other configured titles.	!Sets=成套商品#Addon:14626:0	設定一個會覆寫所有其他已設定稱號的稱號。	
+7e7e9a3f98	ConfigWindow.cs	591	translate	P1	Command Generator	Command=指令#Addon:4965:0	指令產生器	
+a79dfa2518	ConfigWindow.cs	595	internal-id	-	CommandGeneratorTitleTable			
+6172dea595	ConfigWindow.cs	597	translate	P1	Title	Title=稱號#Addon:790:0	稱號	
+d40ab27c41	ConfigWindow.cs	598	translate	P1	Prefix		前綴	
+884c86f198	ConfigWindow.cs	599	translate	P1	Colour		顏色	
+ef17e34d69	ConfigWindow.cs	600	translate	P1	Glow		發光	
+ede436d75e	ConfigWindow.cs	601	preserve	-				
+a5fde01886	ConfigWindow.cs	608	preserve	-	/honorific force clear			
+c4e8f31e75	ConfigWindow.cs	610	preserve	-	/honorific force set {0}			
+be18f8cf5e	ConfigWindow.cs	611	preserve	-	 | prefix			command syntax argument
+c510c70591	ConfigWindow.cs	613	preserve	-	 | #			
+a6b69700a1	ConfigWindow.cs	614	preserve	-	{0:X2}			
+8796110396	ConfigWindow.cs	615	preserve	-	{0:X2}			
+5fc7dec558	ConfigWindow.cs	616	preserve	-	{0:X2}			
+3f15ade29c	ConfigWindow.cs	619	preserve	-	 | +{0}/{1}			
+fc0a692907	ConfigWindow.cs	621	preserve	-	 | #			
+1e7771293b	ConfigWindow.cs	622	preserve	-	{0:X2}			
+13b5769c13	ConfigWindow.cs	623	preserve	-	{0:X2}			
+06b913fc6d	ConfigWindow.cs	624	preserve	-	{0:X2}			
+1e0dc64a75	ConfigWindow.cs	631	internal-id	-				
+8bf5da63f5	ConfigWindow.cs	636	internal-id	-				
+81c4bfcaea	ConfigWindow.cs	647	translate	P1	Gradient Builder		漸層建立器	
+7b02c2786a	ConfigWindow.cs	648	translate	P1	The Gradient Builder is for me to create new preset designs. It is not intended for use by end users, but I've left it available to allow people to create them to share with me to add. You will not be able to use any gradient you create on a title.	!Create New=新建肖像#Addon:14669:0;!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	漸層建立器是供我製作新預設樣式使用的工具，並非設計給一般使用者，但我仍保留開放讓大家製作並分享給我加入。你無法將自己建立的漸層套用到稱號上。	
+133c56a57c	ConfigWindow.cs	661	log	-	Saving Plugin Config			
+2416aac33a	ConfigWindow.cs	670	internal-id	-	TitlesTable			
+e9c33a9850	ConfigWindow.cs	671	translate	P1	Enable		啟用	
+6d2f0c78dc	ConfigWindow.cs	672	translate	P1	Title	Title=稱號#Addon:790:0	稱號	
+b721333a23	ConfigWindow.cs	673	translate	P1	Prefix		前綴	
+5ed14ecd07	ConfigWindow.cs	675	translate	P1	Colour		顏色	
+a50e82b708	ConfigWindow.cs	676	translate	P1	Glow		發光	
+bee8e8806e	ConfigWindow.cs	678	translate	P1	Condition	Condition=條件#Addon:3625:0	條件	
+529afb9442	ConfigWindow.cs	682	internal-id	-	title_override			
+3109e2d24a	ConfigWindow.cs	686	translate	P1	Clear		清除	
+7e0646affc	ConfigWindow.cs	692	translate	P1	Clear the forced title.		清除強制稱號。	
+8104bf6f98	ConfigWindow.cs	696	translate	P1	Override Title		覆寫稱號	
+c7d33859de	ConfigWindow.cs	698	translate	P1	"Title has been assigned using ""/honorific force set"" command."		"此稱號已透過 ""/honorific force set"" 指令指派。"	
+5a544c0932	ConfigWindow.cs	708	internal-id	-	title_{0}			
+c2513996a9	ConfigWindow.cs	716	preserve	-	{0}			
+ea2d5dff58	ConfigWindow.cs	722	translate	P1	Hold SHIFT to delete.	Hold=按住#Addon:7793:0	按住 SHIFT 以刪除。	
+0ce51ede00	ConfigWindow.cs	728	preserve	-	{0}			
+bf6039d705	ConfigWindow.cs	738	preserve	-	{0}			
+f5600cab21	ConfigWindow.cs	755	internal-id	-				
+ecdca0358c	ConfigWindow.cs	763	translate	P1	This title will not be used as another title with the same condition precedes it.	Condition=條件#Addon:3625:0	此稱號不會生效，因為前方已有另一個相同條件的稱號。	
+7897985c3b	ConfigWindow.cs	764	translate	P1	This is the current active title.		這是目前作用中的稱號。	
+a1e3c53deb	ConfigWindow.cs	766	translate	P1	Toggle this title		切換此稱號	
+92be624716	ConfigWindow.cs	768	translate	P1	Right click to copy toggle command.		右鍵點擊以複製切換指令。	
+61d11cb385	ConfigWindow.cs	770	preserve	-	{0}			
+bcfef0c303	ConfigWindow.cs	775	preserve	-	/honorific title toggle {0}			
+13045b19b7	ConfigWindow.cs	781	internal-id	-				
+040b5c689e	ConfigWindow.cs	781	preserve	-	{0}			
+68b7153c3d	ConfigWindow.cs	783	preserve	-	{0}			
+4f0356ff80	ConfigWindow.cs	804	internal-id	-				
+3fd16b0716	ConfigWindow.cs	804	translate	P1	Select...		選擇...	
+dff380053e	ConfigWindow.cs	804	translate	P1	Unknown({0}		未知({0}	
+d813c8c5fb	ConfigWindow.cs	822	internal-id	-				
+74765fbd4c	ConfigWindow.cs	822	preserve	-	{0}			
+3c89da585d	ConfigWindow.cs	825	preserve	-	{0}			
+72b47076d8	ConfigWindow.cs	842	translate	P1	Gear Set #{0:00}	Gear Set=套裝#Addon:756:0	套裝 #{0:00}	
+947f8d2102	ConfigWindow.cs	847	internal-id	-				
+3007b87954	ConfigWindow.cs	847	preserve	-	[{0}] {1}			
+9424219998	ConfigWindow.cs	852	translate	P1	Gear Set #{0:00}	Gear Set=套裝#Addon:756:0	套裝 #{0:00}	
+087658efd8	ConfigWindow.cs	854	preserve	-	[{0:00}] {1}			
+422c44ee7c	ConfigWindow.cs	869	translate	P1	No Title		無稱號	
+5912ef31bd	ConfigWindow.cs	870	translate	P1	No Title		無稱號	
+1da7b19623	ConfigWindow.cs	871	translate	P1	No Title		無稱號	
+49e12fa841	ConfigWindow.cs	873	preserve	-	{0} / {1}			
+fd85469a0c	ConfigWindow.cs	884	internal-id	-				
+42d869eed1	ConfigWindow.cs	884	preserve	-	{0}			
+344c444180	ConfigWindow.cs	892	internal-id	-				
+a1b52ed09c	ConfigWindow.cs	892	translate	P1	Search...		搜尋...	
+9fafe04c41	ConfigWindow.cs	894	internal-id	-	gameTitleScroll			
+b9352edff3	ConfigWindow.cs	898	preserve	-	{0}			
+1cc1882baf	ConfigWindow.cs	914	preserve	-	{0}			
+434475e59e	ConfigWindow.cs	924	translate	P1	Set to current title	Current Title=目前稱號#Addon:1482:0	設為目前稱號	
+d44a8eef4e	ConfigWindow.cs	932	preserve	-	\t{0}\t			
+1af5350aaa	ConfigWindow.cs	936	translate	P1	Player not visible	Player=玩家#Addon:973:0	無法看見玩家	
+79d7a86bd2	ConfigWindow.cs	955	translate	P1	Select Location	Location=地點#Addon:416:0	選擇地點	
+42f1596472	ConfigWindow.cs	957	preserve	-	 (			
+707e41ad02	ConfigWindow.cs	961	preserve	-	{0}, 			
+470af57884	ConfigWindow.cs	966	translate	P1	Any Ward	Ward=區#Addon:6351:0	任意區	
+92da18f2b8	ConfigWindow.cs	968	preserve	-	w{0}			
+19db0c1b2b	ConfigWindow.cs	973	translate	P1	Sub		擴建區	PlaceName:1162:0 擴建區
+4fadc8a5ac	ConfigWindow.cs	973	translate	P1	Main		主區	
+27fc10d538	ConfigWindow.cs	975	preserve	-	p{0}			
+42982dfd20	ConfigWindow.cs	979	preserve	-	r{0}			
+fe6adde77e	ConfigWindow.cs	986	internal-id	-				
+84252d0c79	ConfigWindow.cs	991	translate	P1	World	World=World#Addon:13634:0	World	
+492908e239	ConfigWindow.cs	991	translate	P1	Any World	World=World#Addon:13634:0	任意 World	
+582d71a1d9	ConfigWindow.cs	1003	translate	P1	Ward	Ward=區#Addon:6351:0	區	
+02d7300276	ConfigWindow.cs	1003	translate	P1	Any Ward	Ward=區#Addon:6351:0	任意區	
+cde6d30c1b	ConfigWindow.cs	1003	translate	P1	Ward {0}	Ward=區#Addon:6351:0	第 {0} 區	
+2115ecfdd2	ConfigWindow.cs	1014	translate	P1	Division		分區	
+5f78f2dc69	ConfigWindow.cs	1015	translate	P1	Main Division		主區	
+9ec6209881	ConfigWindow.cs	1016	translate	P1	Sub Division		擴建區	PlaceName:1162:0 擴建區
+f1e64e6f0f	ConfigWindow.cs	1017	translate	P1	All Divisions		所有分區	
+ea5943493a	ConfigWindow.cs	1027	translate	P1	Plot	!Plot=地壟#Addon:14312:0	地號	
+132f83dc89	ConfigWindow.cs	1027	translate	P1	Any Plot	!Plot=地壟#Addon:14312:0	任意地號	
+5dd1c65dcb	ConfigWindow.cs	1027	translate	P1	Plot {0}	!Plot=地壟#Addon:14312:0	{0} 號	
+2d35736819	ConfigWindow.cs	1034	translate	P1	Room		房間	
+3740298468	ConfigWindow.cs	1034	translate	P1	Any Room		任意房間	
+9fee46c336	ConfigWindow.cs	1034	translate	P1	Room {0}		{0} 號房間	
+41cc7b5992	ConfigWindow.cs	1049	internal-id	-				
+8d9fe1c509	ConfigWindow.cs	1050	internal-id	-	locationScroll			
+0fb186cc0c	ConfigWindow.cs	1053	preserve	-	{0}			
+6742fb7a8e	ConfigWindow.cs	1062	preserve	-	[{0}]			
+ddda9ddb91	ConfigWindow.cs	1063	preserve	-	[{0}]			
+336556a51d	ConfigWindow.cs	1074	preserve	-	{0}			
+34051cc3bf	ConfigWindow.cs	1088	translate	P1	Set to current location		設為目前地點	
+ba2914b4a9	ConfigWindow.cs	1111	internal-id	-	title_default			
+fb5f087f09	ConfigWindow.cs	1118	preserve	-	{0}			
+9e982edaab	ConfigWindow.cs	1131	internal-id	-				
+4a2a71605d	ConfigWindow.cs	1138	translate	P1	Toggle this title		切換此稱號	
+9c51fed62f	ConfigWindow.cs	1140	translate	P1	Right click to copy toggle command.		右鍵點擊以複製切換指令。	
+95da7c3ea5	ConfigWindow.cs	1142	preserve	-	{0}			
+a96452bb82	ConfigWindow.cs	1147	preserve	-	/honorific title toggle {0}			
+2b2f68dfac	ConfigWindow.cs	1152	translate	P1	Default Title		預設稱號	
+6e11e29f33	ConfigWindow.cs	1165	translate	P1	Use Random Titles	Titles=稱號#Addon:1480:0	使用隨機稱號	
+b781c3cf17	ConfigWindow.cs	1170	preserve	-	{0}			
+3a3bc892e8	ConfigWindow.cs	1175	translate	P1	Using random titles allows your title to be picked from all titles that currently meet their conditions.		使用隨機稱號可從所有目前符合條件的稱號中隨機挑選。	
+9d9256031f	ConfigWindow.cs	1177	translate	P1	The selected random title will be locked in until its condition is no longer met, allowing another title to be picked.	Condition=條件#Addon:3625:0	選中的隨機稱號會維持鎖定，直到其條件不再符合時才會挑選下一個稱號。	
+5e208ec8b9	ConfigWindow.cs	1179	translate	P1	Using the '		使用「	
+e39805ae88	ConfigWindow.cs	1181	translate	P1	Next Random		下一個隨機稱號	
+0ade0a08d8	ConfigWindow.cs	1183	translate	P1	' button or command '		」按鈕或指令「	
+02f6d45f9b	ConfigWindow.cs	1185	preserve	-	/honorific random			
+3b009f0048	ConfigWindow.cs	1187	translate	P1	' will force it to pick a new random title.		」可強制挑選新的隨機稱號。	
+0810d678ea	ConfigWindow.cs	1190	translate	P1	Note: The default title will never be included in the random title selection.		注意：預設稱號永遠不會被納入隨機稱號的挑選範圍。	
+0d7b423ac1	ConfigWindow.cs	1196	translate	P1	Next Random		下一個隨機稱號	
+fc3af02a62	ConfigWindow.cs	1201	translate	P1	Select a new random title on zone change		切換區域時選擇新的隨機稱號	
+d18e635364	ConfigWindow.cs	1207	translate	P1	Current Title: 	Current Title=目前稱號#Addon:1482:0	目前稱號：	
+893a8e7849	ConfigWindow.cs	1215	translate	P1	Expected Title:		預期稱號：	
+09c6d236d0	ConfigWindow.cs	1220	translate	P0	Honorific appears to be failing to set this characters title.		Honorific 似乎無法為此角色設定稱號。	
+3682ff8912	ConfigWindow.cs	1221	translate	P0	If this is unexpected, please check the following:		若非預期情況，請檢查以下項目：	
+8a4d804965	ConfigWindow.cs	1223	parser	-	PlayerTags			
+339dde9177	ConfigWindow.cs	1224	translate	P0	 - PlayerTags configuration may be set to override titles.		 - PlayerTags 設定可能設為覆寫稱號。	
+8b374fa6dd	ConfigWindow.cs	1226	translate	P0	PlayerTags is another plugin known to cause issues with certain configurations and has been detected as installed.\n\nIt is possible to configure PlayerTags in a way that does not conflict with Honorific.	plugin=插件#glossary	已偵測到你安裝了另一個已知在特定設定下會造成問題的插件 PlayerTags。\n\n可以調整 PlayerTags 的設定以避免與 Honorific 衝突。	
+ffc9c0e972	ConfigWindow.cs	1229	translate	P0	 - Another plugin may be setting the title causing a conflict.	plugin=插件#glossary	 - 可能有其他插件正在設定稱號而導致衝突。	
+a973e364b3	ConfigWindow.cs	1242	translate	P0	Title is currently not visible.		稱號目前無法顯示。	
+086b782e91	ConfigWindow.cs	1243	translate	P0	If this is unexpected, please check the following:		若非預期情況，請檢查以下項目：	
+266bc18edb	ConfigWindow.cs	1245	parser	-	PlayerTags			
+6a97881368	ConfigWindow.cs	1246	translate	P0	 - PlayerTags configuration may be set to hide titles.		 - PlayerTags 設定可能設為隱藏稱號。	
+61b2c4911a	ConfigWindow.cs	1248	translate	P0	PlayerTags is another plugin you have installed.\nAdjust the 'Title Visibility' options.	plugin=插件#glossary	PlayerTags 是你已安裝的另一個插件。\n請調整「Title Visibility」選項。	
+51bbc7b7a4	ConfigWindow.cs	1251	translate	P0	 - Another plugin may be hiding the title.	plugin=插件#glossary	 - 可能有其他插件正在隱藏稱號。	
+8fa096584f	ConfigWindow.cs	1252	translate	P0	 - Ensure game options are set to allow this character's title to be displayed.		 - 請確認遊戲選項已允許顯示此角色的稱號。	
+2212a986b3	ConfigWindow.cs	1271	internal-id	-				
+bd19868cce	ConfigWindow.cs	1271	preserve	-	 			
+24e05f598b	ConfigWindow.cs	1278	preserve	-	  			
+c5365502bc	ConfigWindow.cs	1286	internal-id	-				
+fe764e9a6a	ConfigWindow.cs	1293	translate	P1	Clear selected colour		清除所選顏色	
+f9a188ff3b	ConfigWindow.cs	1301	internal-id	-				
+7621d90248	ConfigWindow.cs	1305	translate	P1	Revert to previous selection	Revert=復原#Addon:6285:0	復原為先前的選擇	
+2a37c96022	ConfigWindow.cs	1312	translate	P1	Confirm		確認	
+eeb09bbd24	ConfigWindow.cs	1324	translate	P1	Confirm		確認	
+c7543cda72	ConfigWindow.cs	1325	translate	P1	Confirm		確認	
+67f71301a7	ConfigWindow.cs	1326	internal-id	-				
+0733ef080a	ConfigWindow.cs	1336	internal-id	-				
+6b0b6ab793	ConfigWindow.cs	1336	translate	P1	Default Glow		預設發光	
+8fc5e0a4c7	ConfigWindow.cs	1336	preserve	-				
+b3f063275d	ConfigWindow.cs	1339	translate	P1	Default Glow		預設發光	
+5818412c85	ConfigWindow.cs	1346	internal-id	-	gradientAnimations			
+8b6f09bf70	ConfigWindow.cs	1350	internal-id	-	gradientPicker			
+be950e5cfe	ConfigWindow.cs	1355	internal-id	-				
+be47cb0b69	ConfigWindow.cs	1372	translate	P1	Wave		波浪	
+b453b44443	ConfigWindow.cs	1373	translate	P1	Pulse		脈動	
+fa42e6d841	ConfigWindow.cs	1374	translate	P1	Static		靜態	
+f61b1b340d	ConfigWindow.cs	1384	translate	P1	Invalid Style		無效樣式	
+92fe8c964e	ConfigWindow.cs	1406	internal-id	-				
+58325efc90	ConfigWindow.cs	1406	preserve	-	 			
+d0ca99299d	ConfigWindow.cs	1416	internal-id	-				
+f0ea693353	ConfigWindow.cs	1416	preserve	-	 			
+e9ca79df8a	ConfigWindow.cs	1423	preserve	-	  			
+e458dfbab1	ConfigWindow.cs	1439	internal-id	-				
+36b2715cb0	ConfigWindow.cs	1446	translate	P1	Clear selected colour		清除所選顏色	
+1e088d28f2	ConfigWindow.cs	1454	internal-id	-				
+9435c8aa8f	ConfigWindow.cs	1458	translate	P1	Revert to previous selection	Revert=復原#Addon:6285:0	復原為先前的選擇	
+d08ef80cc8	ConfigWindow.cs	1465	translate	P1	Confirm		確認	
+8950a76ba9	ConfigWindow.cs	1477	translate	P1	Confirm		確認	
+f45ac8b551	ConfigWindow.cs	1478	translate	P1	Confirm		確認	
+b2239ac00d	ConfigWindow.cs	1479	internal-id	-				
+eee4fb4346	ConfigWindow.cs	1508	internal-id	-				
+21e645a2ac	ConfigWindow.cs	1525	internal-id	-				
+c268024c68	ConfigWindow.cs	1529	internal-id	-	##colour			
+71ff4f8c76	ConfigWindow.cs	1532	internal-id	-	##glow			
+cff6a96cdb	CustomTitle.cs	114	preserve	-	《{0}》			
+d1fdc4bc19	CustomTitle.cs	137	preserve	-	《			
+c41907c359	CustomTitle.cs	180	preserve	-	》			
+88628d0a29	CustomTitle.cs	190	internal-id	-	uid:			unique ID prefix
+f46a3e6aa3	CustomTitle.cs	205	internal-id	-	MatchesConditionCheck:{0}			PerformanceMonitors key
+1fa226df0c	CustomTitle.cs	237	parser	-	^[-a-zA-Z0-9@:%._\\+~#=]{1,256}[\\.,][a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)$			
+13ecade409	CustomTitle.cs	244	translate	P0	Title is invalid.\nThis title will not be displayed.		稱號無效。\n此稱號將不會顯示。	
+1dc95e2d8c	CustomTitle.cs	251	parser	-	MareSynchronos			
+45e1358401	CustomTitle.cs	255	translate	P0	This title will not be accepted by {0} and will prevent syncing of your character.\nPlease do not use URLs in your title.		此稱號不會被 {0} 接受，並會導致你的角色無法同步。\n請勿在稱號中使用網址。	
+ad0b7eaf96	Gradient/GradientBuilder.cs	22	preserve	-	Preview Title			static field default preview text
+21e03e9607	Gradient/GradientBuilder.cs	86	log	-	Failed to get pair at position: {0}			
+8ca1150b53	Gradient/GradientBuilder.cs	103	internal-id	-	Generated Style			internal style name, never rendered
+ef620b66e6	Gradient/GradientBuilder.cs	157	internal-id	-	GradientBuilder			
+4218279978	Gradient/GradientBuilder.cs	159	translate	P1	Spread		均分	
+4317967a9d	Gradient/GradientBuilder.cs	171	translate	P1	Mode		模式	
+b83de6d52a	Gradient/GradientBuilder.cs	229	preserve	-	@ {0}%			
+e496899177	Gradient/GradientBuilder.cs	266	translate	P1	Delete Node		刪除節點	
+7159f6a1ba	Gradient/GradientBuilder.cs	272	translate	P1	Position		位置	
+2aca54d06c	Gradient/GradientBuilder.cs	272	preserve	-	%.1f			
+6c0eba36c8	Gradient/GradientBuilder.cs	276	translate	P1	Colour		顏色	
+1716d1ef0c	Gradient/GradientBuilder.cs	296	translate	P1	Export Steps		匯出階數	
+596789e71b	Gradient/GradientBuilder.cs	302	translate	P1	Preview Animation Style		預覽動畫樣式	
+a75b84c675	Gradient/GradientBuilder.cs	302	preserve	-	{0}			
+7ca17b3532	Gradient/GradientBuilder.cs	304	preserve	-	{0}			
+565bcfd7c6	Gradient/GradientBuilder.cs	314	translate	P1	Preview Text		預覽文字	
+5e5e1f99e8	Gradient/GradientBuilder.cs	319	translate	P1	Preview Colour		預覽顏色	
+6495f1bf9b	Gradient/GradientBuilder.cs	342	translate	P1	Export JSON		匯出 JSON	
+ca9b89385e	Gradient/GradientBuilder.cs	344	preserve	-	00000			
+7d0eb2a406	Gradient/GradientBuilder.cs	354	translate	P1	Import Style		匯入樣式	
+c132d1cd89	Gradient/GradientBuilder.cs	359	preserve	-	00000			
+faa22fdbf5	Gradient/GradientBuilder.cs	382	internal-id	-	Import			internal style name, never rendered
+85901e6ab7	Gradient/GradientBuilder.cs	398	translate	P1	Export for Production		匯出為正式版格式	
+4e2eb577dd	Gradient/GradientBuilder.cs	408	translate	P1	Clear Preview		清除預覽	
+fa40265e17	Gradient/GradientBuilder.cs	412	translate	P1	Preview on Self	Self=自己#Addon:3991:0	在自己身上預覽	
+9cd1ba5278	Gradient/GradientBuilder.cs	432	internal-id	-				
+1ac221b536	Gradient/GradientBuilder.cs	438	preserve	-	@ {0}%			
+702067e00d	Gradient/GradientSystem.cs	10	preserve	-	#{0:X2}{1:X2}{2:X2}			
+8e1630c50c	Gradient/GradientSystem.cs	47	translate	P1	Pride Rainbow		彩虹驕傲	
+2a0b5b8db6	Gradient/GradientSystem.cs	47	preserve	-	5AMD6RsC7TMC8ksB92MB/HsA/5EA/6IA/7IA/8MA/9QA/+UA5+MEutAKjr0RYaoYNZYeCIMlAHlFAG9rAGaRAF23AFTdAkv9FkXnKj/RPjm8UjOmZi2QcymCcymCcymCcymCcymCcymCZi2QUjOmPjm8Kj/RFkXnAkv9AFTdAF23AGaRAG9rAHlFCIMlNZYeYaoYjr0RutAK5+ME/+UA/9QA/8MA/7IA/6IA/5EA/HsA92MB8ksB7TMC6RsC5AMD			base64 gradient data
+30046ed3c9	Gradient/GradientSystem.cs	48	translate	P1	Transgender		跨性別	
+1413fc56c2	Gradient/GradientSystem.cs	48	preserve	-	W876b8nygsXplsDhqbvYvbfQ0LLI5K2/9aq59rXC+MDL+cvU+tbd/OHm/ezv/vf4//z9/fH0/Obr+9zi+tHZ+MbQ97vH9rC+7qu72q/Ex7TMs7nUn77djMLleMftZcz2Zcz2eMftjMLln77ds7nUx7TM2q/E7qu79rC+97vH+MbQ+tHZ+9zi/Obr/fH0//z9/vf4/ezv/OHm+tbd+cvU+MDL9rXC9aq55K2/0LLIvbfQqbvYlsDhgsXpb8nyW876			base64 gradient data
+2b5b66046c	Gradient/GradientSystem.cs	49	translate	P1	Lesbian		女同志	
+d9c67c5b95	Gradient/GradientSystem.cs	49	preserve	-	1S0A2lQT33ol46E46MdL7e5d8Opg9Nhe98Zc+rVZ/aNX/6Rm/7eG/8qm/93H//Hn/fj79Nnp67vY4p3G2n+10WKkzGCgxl2cwVuZvFmVtleRskqJrzqBrCp4qBpvpQpmpQpmqBpvrCp4rzqBskqJtleRvFmVwVuZxl2czGCg0WKk2oC1457H67zY9Nrp/fj7//Hn/93H/8qm/7eG/6Rm/aNX+rVZ98dc9Nhe8Opg7exd6MZK46A43nkl2lMT1S0A			base64 gradient data
+efd027a802	Gradient/GradientSystem.cs	50	translate	P1	Bisexual		雙性戀	
+5e3afd3af2	Gradient/GradientSystem.cs	50	preserve	-	1gJwzgx1xxZ6vyB/uCmDsDOIqT2NoUeSm0+Wm0+Wm0+Wm0+WlU6XgUuZbUibWUWeRkKgMj+iHjylCjmnCjmnHjylMj+iRkKgWUWebUibgUuZlU6Xm0+Wm0+Wm0+Wm0+WoUeSqT2NsDOIuCmDvyB/xxZ6zgx11gJw			base64 gradient data
+de1a93a91e	Gradient/GradientSystem.cs	51	translate	P1	Black & White		黑白	
+7dde5c1c41	Gradient/GradientSystem.cs	51	preserve	-	////9/f37+/v5+fn39/f19fXzs7OxsbGvr6+tra2rq6upqamnp6elpaWjo6OhoaGfX19dXV1bW1tZWVlXV1dVVVVTU1NRUVFPT09NTU1LS0tJCQkHBwcFBQUDAwMBAQEBAQEDAwMFBQUHBwcJCQkLS0tNTU1PT09RUVFTU1NVVVVXV1dZWVlbW1tdXV1fX19hoaGjo6OlpaWnp6epqamrq6utra2vr6+xsbGzs7O19fX39/f5+fn7+/v9/f3////			
+7cf5b293ee	Gradient/GradientSystem.cs	52	translate	P1	Black & Red		黑紅	
+00c28c2b4e	Gradient/GradientSystem.cs	52	preserve	-	/wAA9QAA6wAA4QAA1wAAzAAAwgAAuAAArgAApAAAmgAAkAAAhgAAewAAcQAAZwAAXQAAUwAASQAAPwAANQAAKwAAIAAAFgAADAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAADAAAFgAAIAAAKgAANQAAPwAASQAAUwAAXQAAZwAAcQAAewAAhgAAkAAAmgAApAAArgAAuAAAwgAAzAAA1wAA4QAA6wAA9QAA/wAA			
+1379f30369	Gradient/GradientSystem.cs	53	translate	P1	Black & Blue		黑藍	
+a306cd3146	Gradient/GradientSystem.cs	53	preserve	-	AAD/AAD1AADrAADhAADXAADMAADCAAC4AACuAACkAACaAACQAACGAAB7AABxAABnAABdAABTAABJAAA/AAA1AAArAAAgAAAWAAAMAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAMAAAWAAAgAAAqAAA1AAA/AABJAABTAABdAABnAABxAAB7AACGAACQAACaAACkAACuAAC4AADCAADMAADXAADhAADrAAD1AAD/			base64 gradient data
+9a607215ef	Gradient/GradientSystem.cs	54	translate	P1	Black & Yellow		黑黃	
+fe2793b674	Gradient/GradientSystem.cs	54	preserve	-	//8A9fUA6+sA4eEA19cAzMwAwsIAuLgArq4ApKQAmpoAkJAAhoYAe3sAcXEAZ2cAXV0AU1MASUkAPz8ANTUAKysAICAAFhYADAwAAgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIADAwAFhYAICAAKioANTUAPz8ASUkAU1MAXV0AZ2cAcXEAe3sAhoYAkJAAmpoApKQArq4AuLgAwsIAzMwA19cA4eEA6+sA9fUA//8A			
+6224dccf70	Gradient/GradientSystem.cs	55	translate	P1	Black & Green		黑綠	
+444ab8d434	Gradient/GradientSystem.cs	55	preserve	-	AP8AAPUAAOsAAOEAANcAAMwAAMIAALgAAK4AAKQAAJoAAJAAAIYAAHsAAHEAAGcAAF0AAFMAAEkAAD8AADUAACsAACAAABYAAAwAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAwAABYAACAAACoAADUAAD8AAEkAAFMAAF0AAGcAAHEAAHsAAIYAAJAAAJoAAKQAAK4AALgAAMIAAMwAANcAAOEAAOsAAPUAAP8A			
+ef3acfc390	Gradient/GradientSystem.cs	56	translate	P1	Black & Pink	Pink=粉色#Addon:1533:0	黑粉色	
+a0652490d5	Gradient/GradientSystem.cs	56	preserve	-	/wD/9QD16wDr4QDh1wDXzADMwgDCuAC4rgCupACkmgCakACQhgCGewB7cQBxZwBnXQBdUwBTSQBJPwA/NQA1KwArIAAgFgAWDAAMAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgACDAAMFgAWIAAgKgAqNQA1PwA/SQBJUwBTXQBdZwBncQBxewB7hgCGkACQmgCapACkrgCuuAC4wgDCzADM1wDX4QDh6wDr9QD1/wD/			
+bda846373f	Gradient/GradientSystem.cs	57	translate	P1	Black & Cyan		黑青	
+507dfd5433	Gradient/GradientSystem.cs	57	preserve	-	AP//APX1AOvrAOHhANfXAMzMAMLCALi4AK6uAKSkAJqaAJCQAIaGAHt7AHFxAGdnAF1dAFNTAElJAD8/ADU1ACsrACAgABYWAAwMAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICAAwMABYWACAgACoqADU1AD8/AElJAFNTAF1dAGdnAHFxAHt7AIaGAJCQAJqaAKSkAK6uALi4AMLCAMzMANfXAOHhAOvrAPX1AP//			base64 gradient data
+2f1cce42a9	Gradient/GradientSystem.cs	58	translate	P1	Cherry Blossom		櫻花	
+cf35537fb7	Gradient/GradientSystem.cs	58	preserve	-	7s7/7Mj36sPv573n5bje47LW4azO3qbG3KC+2pq32pW13pG84YzD5YjK6ITR7H/Y8Hvg83bm93Lt+m30/Wn5/Wf3+Wbt9GXj72Ta6mPQ5mLH4mK+3mG02mCq1l+h0l6Yzl2Oyl2GymCEzmaI0WyM1HOP13mT2n6X34Sb4oqf5ZCi6Jam65up76Gt8qex9a60+bS4/Lq8/r/A/cHF+8LK+sPQ+cXV98bb9sfg9Mjm88rs8svy8Mz378387s7/7s7/			base64 gradient data
+be4388ce1b	Gradient/GradientSystem.cs	59	translate	P1	Golden		金色	
+31edee2874	Gradient/GradientSystem.cs	59	preserve	-	/5IA/5QE/5YI/5kL/5sP/50T/58X/6Eb/6Mf/6Yj/6gn/6or/6wv/68z/7E2/7M6/7Y+/7hC/7pG/71J/79N/8FR/8NV/8VZ/8dd/8ph/8xl/85p/9Jz/9mJ/+Cl/+a1/+uu/+2c/++L/+2D/+p+/+Z5/+N0/+Bw/9xr/9lm/9Vh/9Jc/89X/8tS/8hN/8VI/8FE/74//7s6/7c1/7Qx/7As/60n/6oi/6Yd/6MY/58T/5wO/5kK/5UF/5IA/5IA			
+90777c5559	Gradient/GradientSystem.cs	60	translate	P1	Pastel Rainbow		粉彩彩虹	
+93b55639ab	Gradient/GradientSystem.cs	60	preserve	-	/7y8/8K8/8i8/868/9S8/9q8/+G8/+e8/+28//O8//m8/v68+f+88/+87f+86P+84f+82/+81f+8z/+8yf+8w/+8vf+8vP/BvP/HvP/NvP/TvP/avP/gvP/mvP/svP/yvP/4vP//vPn/vPP/vOz/vOX/vN//vNj/vNL/vMz/vMX/vL//v7z/xrz/zLz/0rz/2rz/4Lz/5rz/7bz/87z/+rz//7z+/7z4/7zx/7zr/7zk/7ze/7zX/7zR/7zK/7y8			
+1f8723c836	Gradient/GradientSystem.cs	61	translate	P1	Dark Rainbow		暗色彩虹	
+2d7b569a4d	Gradient/GradientSystem.cs	61	preserve	-	MgAAMgUAMgkAMg4AMhIAMhcAMhsAMiAAMiUAMioAMi4AMTIALTIAKDIAJDIAHzIAGjIAFTIAETIADDIABzIAAzIAADICADIGADILADIQADIUADIZADIeADIiADInADIrADIwAC8yACsyACYyACEyABwyABgyABMyAA0yAAkyAAQyAQEyBQAyCgAyDwAyEwAyGQAyHgAyIgAyJwAyLAAyMQAyMgAvMgAqMgAlMgAgMgAbMgAWMgASMgANMgAAMgAA			
+2020e286e0	Gradient/GradientSystem.cs	68	internal-id	-	{0} (Wave)			legacy cached GradientStyle.Name
+0d3513e4b1	Gradient/GradientSystem.cs	69	internal-id	-	{0} (Pulse)			legacy cached GradientStyle.Name
+8f20e0f13e	Gradient/GradientSystem.cs	77	internal-id	-	Invalid			unused GetName fallback
+950e9c5084	Gradient/GradientSystem.cs	121	preserve	-	{0} ({1})			
+a2dea5edfc	Gradient/GradientSystem.cs	121	internal-id	-	Static			cached GradientStyle.Name; display uses GetDisplayName
+6c6f00af22	Gradient/GradientSystem.cs	132	preserve	-	{0} ({1})			
+34b7588af1	Honorific.json	5	hardcoded	P0	Customized titles for you and yours.		為你與你重視的人自訂稱號。	
+c486dfbab7	Honorific.json	6	hardcoded	P0	Assign custom titles to players.	!Assign=委託#Addon:2353:0	為玩家指派自訂稱號。	
+4bce1e4727	IpcProvider.cs	13	preserve	-	ReSharper			
+f3b8c8c073	IpcProvider.cs	13	preserve	-	InconsistentNaming			
+8926fe9ffa	IpcProvider.cs	18	preserve	-	Honorific			
+907f9ca896	IpcProvider.cs	33	preserve	-	{0}.{1}			
+0c97597a4c	IpcProvider.cs	36	preserve	-	{0}.{1}			
+9c57dafd57	IpcProvider.cs	47	log	-	Error handling {0} IPC.			
+7010be4516	IpcProvider.cs	51	preserve	-	{0}.{1}			
+043cd9474e	IpcProvider.cs	59	preserve	-	{0}.{1}			
+747ceb9ac5	IpcProvider.cs	67	preserve	-	{0}.{1}			
+aef3705664	IpcProvider.cs	73	preserve	-	{0}.{1}			
+7c582825a0	IpcProvider.cs	80	preserve	-	{0}.{1}			
+1950de4bbc	IpcProvider.cs	81	preserve	-	{0}.{1}			
+a908788010	IpcProvider.cs	82	preserve	-	{0}.{1}			
+c9b6857082	IpcProvider.cs	84	preserve	-	{0}.{1}			
+d91b08c782	IpcProvider.cs	101	log	-	Report Local Title Changed: {0}			
+e575d3b9eb	IpcProvider.cs	132	translate	P2	No Reported Data		沒有回報的資料	
+ddcc3352cf	IpcProvider.cs	136	translate	P2	Reported IPC Data		已回報的 IPC 資料	
+a1724fdef2	ListCache.cs	14	preserve	-	TerritoryType#{0}			fallback TerritoryType ID
+1228bb74cc	PerformanceMonitors.cs	39	preserve	-	{0}			
+b312aa66d5	PerformanceMonitors.cs	40	preserve	-	{0: 0.000}ms			ms numeric format
+4417a36d81	PerformanceMonitors.cs	41	preserve	-	{0}			
+122e8e9d4e	PerformanceMonitors.cs	44	preserve	-	{0}			
+1b4fd41360	PerformanceMonitors.cs	51	preserve	-	PerformanceMonitor.Draw			
+4e2c884a56	PerformanceMonitors.cs	53	translate	P2	Reset All		全部重設	
+1096ca717c	PerformanceMonitors.cs	59	translate	P2	Display Type	!Display Type=名牌樣式#Addon:7704:0	顯示類型	
+66555fde11	PerformanceMonitors.cs	59	preserve	-	{0}			
+53450abb35	PerformanceMonitors.cs	61	preserve	-	{0}			
+d3a1a7db47	PerformanceMonitors.cs	66	internal-id	-	performanceTable			
+5df2eee1e0	PerformanceMonitors.cs	67	translate	P2	Reset		重設	
+44e4b78890	PerformanceMonitors.cs	68	translate	P2	Key		索引鍵	
+ca1d4b7ac9	PerformanceMonitors.cs	69	translate	P2	Last Check		上次檢查	
+532fa08be6	PerformanceMonitors.cs	70	translate	P2	Average	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均	
+7400a78ae7	PerformanceMonitors.cs	71	translate	P2	Maximum		最大	
+1045bec6cf	PerformanceMonitors.cs	72	translate	P2	Per Second		每秒耗時	
+cda301f91b	PerformanceMonitors.cs	73	translate	P2	Count		次數	
+00317b6f85	PerformanceMonitors.cs	74	translate	P2	Hits per Second		每秒命中數	
+f1cb74df19	PerformanceMonitors.cs	81	preserve	-	{0}			
+e35b5511ff	PerformanceMonitors.cs	81	translate	P2	Reset		重設	
+d394c6cd10	PerformanceMonitors.cs	83	preserve	-	{0}			
+ba78472545	PerformanceMonitors.cs	93	preserve	-	{0}			
+4b167aafcc	PerformanceMonitors.cs	95	preserve	-	{0:F2}			
+98f59f01fd	PerformanceMonitors.cs	103	preserve	-	PerformanceMonitor.Draw			
+1255ef05c6	Plugin.cs	38	preserve	-	Honorific			
+21a8d7751f	Plugin.cs	42	preserve	-	40 53 55 57 41 56 48 81 EC ?? ?? ?? ?? 48 8B 84 24			
+8ada74980f	Plugin.cs	45	preserve	-	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 4C 89 44 24 ?? 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 7C 24			
+2090e2d038	Plugin.cs	83	translate	P0	{0} | Config		{0} | 設定	
+1b42c4ada1	Plugin.cs	91	preserve	-	CharacterInspect			
+25509b1861	Plugin.cs	92	preserve	-	CharacterInspect			
+6791281ebb	Plugin.cs	99	preserve	-	/honorific			
+60e74b7817	Plugin.cs	100	translate	P0	Open the {0} config window.		開啟 {0} 設定視窗。	
+e8c1d86122	Plugin.cs	108	preserve	-	NamePlate			
+d9f831ec7b	Plugin.cs	200	preserve	-	enableDebug			
+1357dd9fc6	Plugin.cs	208	preserve	-	/honorific force set 			
+8070baf752	Plugin.cs	208	preserve	-	<title>			command syntax argument
+a7dd304a36	Plugin.cs	208	preserve	-	 | 			
+2e13a4ca0f	Plugin.cs	208	preserve	-	[prefix/suffix]			command syntax argument
+d9237231bb	Plugin.cs	208	preserve	-	 | 			
+48ac5cc8bf	Plugin.cs	208	preserve	-	#<HexColor>			command syntax argument
+8b14233159	Plugin.cs	208	preserve	-	 | 			
+b80fce7ab9	Plugin.cs	208	preserve	-	#<HexGlow>			command syntax argument
+d6ce5fe2f2	Plugin.cs	211	preserve	-	/honorific force clear			
+1ce69ef612	Plugin.cs	214	preserve	-	/honorific title 			
+963448e0c6	Plugin.cs	214	preserve	-	<enable|disable|toggle>			command syntax argument
+3f294216e6	Plugin.cs	214	preserve	-	 			
+9b972e3405	Plugin.cs	214	preserve	-	<title>			command syntax argument
+4925ded0eb	Plugin.cs	218	preserve	-	/honorific identity set 			
+ca725294ba	Plugin.cs	218	preserve	-	<name>			command syntax argument
+2db1dc50b2	Plugin.cs	218	preserve	-	 | 			
+a65f4ac41c	Plugin.cs	218	preserve	-	[server]			command syntax argument
+c894b08afb	Plugin.cs	222	preserve	-	/honorific identity reset			
+6f75d0f80e	Plugin.cs	227	preserve	-	title			
+e07a5bc392	Plugin.cs	230	translate	P0	Unable to use command. Character not found.	Character=角色#Addon:230:0;!Not Found=不存在#OnlineStatus:9:6	無法使用指令。找不到角色。	
+9f25a79c9b	Plugin.cs	241	translate	P0	Unable to use command. This character has not been configured.		無法使用指令。此角色尚未設定。	
+668bed3427	Plugin.cs	253	translate	P0	'{0}' is not setup on this character.		此角色尚未設定「{0}」。	
+32189c39fe	Plugin.cs	257	translate	P0	{0} {1} titles.		已對 {1} 個稱號執行 {0}。	
+ea3b28d4ef	Plugin.cs	262	preserve	-	toggle			
+1f1a83c8c2	Plugin.cs	262	preserve	-	t			
+bfb69e833b	Plugin.cs	263	preserve	-	enable			
+a624023273	Plugin.cs	263	preserve	-	e			
+9d4f2415c5	Plugin.cs	263	preserve	-	on			
+7d085b288e	Plugin.cs	267	translate	P0	 has been enabled.		已啟用。	
+3eb1e30a52	Plugin.cs	272	preserve	-	toggle			
+407ff67be4	Plugin.cs	272	preserve	-	t			
+0cc21f509b	Plugin.cs	273	preserve	-	disable			
+2cf4d9a0fa	Plugin.cs	273	preserve	-	d			
+f1ba825559	Plugin.cs	273	preserve	-	off			
+42bd6bae3b	Plugin.cs	277	translate	P0	 has been disabled.		已停用。	
+018119879c	Plugin.cs	282	translate	P0	'{0}' is not a valid action.		「{0}」不是有效的操作。	
+c02d20c464	Plugin.cs	291	translate	P0	Enabled Titles: 	Titles=稱號#Addon:1480:0	已啟用的稱號：	
+cd694095f3	Plugin.cs	301	translate	P0	Disabled Titles: 	Titles=稱號#Addon:1480:0	已停用的稱號：	
+0d13d1e322	Plugin.cs	311	preserve	-	random			
+a599eb654a	Plugin.cs	314	translate	P0	Unable to use command. Character not found.	Character=角色#Addon:230:0;!Not Found=不存在#OnlineStatus:9:6	無法使用指令。找不到角色。	
+dda822cd3d	Plugin.cs	325	translate	P0	Unable to use command. This character has not been configured.		無法使用指令。此角色尚未設定。	
+7a06a33e62	Plugin.cs	330	translate	P0	This character is not configured to use random titles.		此角色未設定使用隨機稱號。	
+3dfd658eee	Plugin.cs	337	preserve	-	force			
+b303b5f224	Plugin.cs	337	preserve	-	clear			
+0890f1061d	Plugin.cs	340	translate	P0	Unable to use set command. Character not found.	Character=角色#Addon:230:0;!Not Found=不存在#OnlineStatus:9:6	無法使用 set 指令。找不到角色。	
+bc8afb30f5	Plugin.cs	351	translate	P0	Unable to use set command. Config failure.		無法使用 set 指令。設定失敗。	
+08131410cf	Plugin.cs	360	preserve	-	force			
+a94740c01b	Plugin.cs	360	preserve	-	set			
+176ffcac92	Plugin.cs	363	translate	P0	Unable to use set command. Character not found.	Character=角色#Addon:230:0;!Not Found=不存在#OnlineStatus:9:6	無法使用 set 指令。找不到角色。	
+a588fe6fee	Plugin.cs	374	translate	P0	Unable to use set command. Config failure.		無法使用 set 指令。設定失敗。	
+e779bb3134	Plugin.cs	403	translate	P0	Title is too long: '{0}'. (Max {1})		稱號過長：「{0}」。（上限 {1}）	
+727c2b0157	Plugin.cs	429	translate	P0	Duplicate Option in Set: '{0}'		Set 中有重複選項：「{0}」	
+069baf725d	Plugin.cs	454	preserve	-	p			
+cb4f4c5032	Plugin.cs	454	preserve	-	prefix			
+28df796c45	Plugin.cs	454	preserve	-	pre			
+8893438f0f	Plugin.cs	456	translate	P0	Duplicate Option in Set: '{0}'		Set 中有重複選項：「{0}」	
+fbaf45efb7	Plugin.cs	465	preserve	-	s			
+5dd436363f	Plugin.cs	465	preserve	-	suffix			
+1883b51636	Plugin.cs	467	translate	P0	Duplicate Option in Set: '{0}'		Set 中有重複選項：「{0}」	
+2363eb7c50	Plugin.cs	475	preserve	-	silent			
+d5d400326e	Plugin.cs	480	translate	P0	Invalid Option in Set: '{0}'		Set 中有無效選項：「{0}」	
+55515b2b19	Plugin.cs	494	translate	P0	Set {0}'s title to 		已將 {0} 的稱號設為 	
+65c44fa69a	Plugin.cs	499	preserve	-	identity			
+834cae68aa	Plugin.cs	507	preserve	-	reset			
+0726a9518a	Plugin.cs	511	preserve	-	set			
+dc2e7f09b4	Plugin.cs	532	translate	P0	World not found: '{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：「{0}」	
+ce0b7bf11e	Plugin.cs	539	translate	P0	World not found: 'World#{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：「World#{0}」	
+a2c9b794d6	Plugin.cs	551	preserve	-	togglegradientbuilder			
+d1c303ce3e	Plugin.cs	554	preserve	-	help			
+7e39407b03	Plugin.cs	557	translate	P0	Invalid Subcommand: '{0}'		無效的子指令：「{0}」	
+55848cf505	Plugin.cs	574	log	-	Error in Cleanup of BattleChara Nameplate			
+4583aa8091	Plugin.cs	591	log	-	Error in AfterNameplateUpdate			
+bba4c19400	Plugin.cs	600	internal-id	-	Cleanup			PerformanceMonitors key
+e00e26fdbe	Plugin.cs	601	log	-	Cleanup NamePlate: {0}			
+6a8acd9115	Plugin.cs	604	preserve	-	《			
+5f498f9055	Plugin.cs	605	preserve	-	》			
+e31fed3b06	Plugin.cs	617	log	-	Error in Cleanup of NPC Nameplate			
+db413d547c	Plugin.cs	624	preserve	-	AfterNameplateUpdate			
+eb67fbe285	Plugin.cs	697	preserve	-	TryGetTitle			
+50b0794ecb	Plugin.cs	762	internal-id	-	IPC Cleanup			PerformanceMonitors key
+cbc58f944b	Plugin.cs	768	log	-	Performing IPC Cleanup			
+15e473cebc	Plugin.cs	779	log	-	Object#{0:X} is still visible. ({1})			
+9f98eb8c5f	Plugin.cs	785	log	-	Removing Object#{0:X} from IPC. No longer visible.			
+849ce2b135	Plugin.cs	796	log	-	Dispose			
+ff8b271089	Plugin.cs	806	preserve	-	/honorific			
+0bb1a1a4db	TitleConditionType.cs	8	translate	P1	Class / Job	Class=職業#Addon:1008:0;Job=特職#Addon:804:0	職業 / 特職	
+316c697642	TitleConditionType.cs	11	translate	P1	Role	Role=職能#Addon:2206:0	職能	
+083163375c	TitleConditionType.cs	14	translate	P1	Gear Set	Gear Set=套裝#Addon:756:0	套裝	
+7b5cc9b014	TitleConditionType.cs	17	translate	P1	Original Title		原始稱號	
+d1b6f95689	TitleConditionType.cs	20	translate	P1	Location	Location=地點#Addon:416:0	地點	

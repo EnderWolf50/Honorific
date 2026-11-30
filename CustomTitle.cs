@@ -241,7 +241,7 @@ public partial class CustomTitle {
         WarningMessage = string.Empty;
 
         if (!IsValid()) {
-            WarningMessage = "Title is invalid.\nThis title will not be displayed.";
+            WarningMessage = Loc.T("Title is invalid.\nThis title will not be displayed.");
             WarningColour = ImGuiColors.DalamudRed;
             return;
         }
@@ -252,7 +252,7 @@ public partial class CustomTitle {
         if ( mare != null) {
             var title = Title.Normalize(NormalizationForm.FormKD);
             if (UrlRegex().IsMatch(title)) {
-                WarningMessage = $"This title will not be accepted by {mare.Name} and will prevent syncing of your character.\nPlease do not use URLs in your title.";
+                WarningMessage = Loc.F("This title will not be accepted by {0} and will prevent syncing of your character.\nPlease do not use URLs in your title.", mare.Name);
                 WarningColour = ImGuiColors.DalamudRed;
             }
         }

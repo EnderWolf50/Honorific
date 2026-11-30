@@ -60,6 +60,7 @@ public unsafe class Plugin : IDalamudPlugin {
     public Plugin(IDalamudPluginInterface pluginInterface) {
         pluginLifespan = new CancellationTokenSource();
         pluginInterface.Create<PluginService>();
+        Loc.Init(pluginInterface);
         
         Config = pluginInterface.GetPluginConfig() as PluginConfig ?? new PluginConfig();
 
@@ -79,7 +80,7 @@ public unsafe class Plugin : IDalamudPlugin {
         }
 
         windowSystem = new WindowSystem(Assembly.GetExecutingAssembly().FullName);
-        configWindow = new ConfigWindow($"{Name} | Config", this, Config) {
+        configWindow = new ConfigWindow(Loc.F("{0} | Config", Name), this, Config) {
             #if DEBUG
             IsOpen = Config.DebugOpenOnStatup
             #endif
@@ -96,7 +97,7 @@ public unsafe class Plugin : IDalamudPlugin {
         pluginInterface.UiBuilder.OpenConfigUi += () => OnCommand(string.Empty, string.Empty);
 
         PluginService.Commands.AddHandler("/honorific", new CommandInfo(OnCommand) {
-            HelpMessage = $"Open the {Name} config window.",
+            HelpMessage = Loc.F("Open the {0} config window.", Name),
             ShowInHelp = true
         });
         IpcProvider.Init(this);
@@ -226,7 +227,7 @@ public unsafe class Plugin : IDalamudPlugin {
                 case "title": {
                     var character = PluginService.Objects.LocalPlayer;
                     if (character == null) {
-                        PluginService.Chat.PrintError($"Unable to use command. Character not found.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use command. Character not found."), Name);
                         return;
                     }
 
@@ -237,7 +238,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     }
 
                     if (!Config.TryGetCharacterConfig(characterName, homeWorld, out var characterConfig) || characterConfig == null) {
-                        PluginService.Chat.PrintError($"Unable to use command. This character has not been configured.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use command. This character has not been configured."), Name);
                         return;
                     }
                     
@@ -249,11 +250,11 @@ public unsafe class Plugin : IDalamudPlugin {
                     var titleText = splitArgs[2];
                     var titles = characterConfig.GetTitlesBySearchString(titleText);
                     if (titles.Count == 0) {
-                        PluginService.Chat.PrintError($"'{titleText}' is not setup on this character.", Name);
+                        PluginService.Chat.PrintError(Loc.F("'{0}' is not setup on this character.", titleText), Name);
                         return;
                     }
                     
-                    PluginService.Chat.Print($"{splitArgs[1].ToLower()} {titles.Count} titles.");
+                    PluginService.Chat.Print(Loc.F("{0} {1} titles.", splitArgs[1].ToLower(), titles.Count));
                     List<CustomTitle> disabled = [];
                     List<CustomTitle> enabled = [];
                     foreach (var title in titles) {
@@ -263,7 +264,7 @@ public unsafe class Plugin : IDalamudPlugin {
                                 if (!title.Enabled) {
                                     title.Enabled = true;
                                     enabled.Add(title);
-                                    if (titles.Count == 1) PluginService.Chat.Print(new SeStringBuilder().Append(title.ToSeString(animate: false)).AddText(" has been enabled.").Build(), Name);
+                                    if (titles.Count == 1) PluginService.Chat.Print(new SeStringBuilder().Append(title.ToSeString(animate: false)).AddText(Loc.T(" has been enabled.")).Build(), Name);
                                 }
 
                                 break;
@@ -273,12 +274,12 @@ public unsafe class Plugin : IDalamudPlugin {
                                 if (title.Enabled) {
                                     title.Enabled = false;
                                     disabled.Add(title);
-                                    if (titles.Count == 1) PluginService.Chat.Print(new SeStringBuilder().Append(title.ToSeString(animate: false)).AddText(" has been disabled.").Build(), Name);
+                                    if (titles.Count == 1) PluginService.Chat.Print(new SeStringBuilder().Append(title.ToSeString(animate: false)).AddText(Loc.T(" has been disabled.")).Build(), Name);
                                 }
                                 break;
                             }
                             default: {
-                                PluginService.Chat.PrintError($"'{splitArgs[1]}' is not a valid action.", Name);
+                                PluginService.Chat.PrintError(Loc.F("'{0}' is not a valid action.", splitArgs[1]), Name);
                                 HelpToggle();
                                 break;
                             }
@@ -287,7 +288,7 @@ public unsafe class Plugin : IDalamudPlugin {
 
                     if (titles.Count > 1 && enabled.Count > 0) {
                         var message = new SeStringBuilder();
-                        message.AddText("Enabled Titles: ");
+                        message.AddText(Loc.T("Enabled Titles: "));
                         foreach (var t in enabled) {
                             message.Append(t.ToSeString(animate: false));
                         }
@@ -297,7 +298,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     
                     if (titles.Count > 1 && disabled.Count > 0) {
                         var message = new SeStringBuilder();
-                        message.AddText("Disabled Titles: ");
+                        message.AddText(Loc.T("Disabled Titles: "));
                         foreach (var t in disabled) {
                             message.Append(t.ToSeString(animate: false));
                         }
@@ -310,7 +311,7 @@ public unsafe class Plugin : IDalamudPlugin {
                 case "random": {
                     var character = PluginService.Objects.LocalPlayer;
                     if (character == null) {
-                        PluginService.Chat.PrintError($"Unable to use command. Character not found.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use command. Character not found."), Name);
                         return;
                     }
                     
@@ -321,12 +322,12 @@ public unsafe class Plugin : IDalamudPlugin {
                     }
                     
                     if (!Config.TryGetCharacterConfig(characterName, homeWorld, out var characterConfig) || characterConfig == null) {
-                        PluginService.Chat.PrintError($"Unable to use command. This character has not been configured.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use command. This character has not been configured."), Name);
                         return;
                     }
 
                     if (!characterConfig.UseRandom) {
-                        PluginService.Chat.PrintError("This character is not configured to use random titles.", Name);
+                        PluginService.Chat.PrintError(Loc.T("This character is not configured to use random titles."), Name);
                         return;
                     }
 
@@ -336,7 +337,7 @@ public unsafe class Plugin : IDalamudPlugin {
                 case "force" when splitArgs.Length > 1 && splitArgs[1].ToLower() is "clear": {
                     var character = PluginService.Objects.LocalPlayer;
                     if (character == null) {
-                        PluginService.Chat.PrintError($"Unable to use set command. Character not found.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use set command. Character not found."), Name);
                         return;
                     }
                     
@@ -347,7 +348,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     }
 
                     if (!Config.TryGetOrAddCharacter(characterName, homeWorld, out var characterConfig) || characterConfig == null) {
-                        PluginService.Chat.PrintError($"Unable to use set command. Config failure.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use set command. Config failure."), Name);
                         return;
                     }
 
@@ -359,7 +360,7 @@ public unsafe class Plugin : IDalamudPlugin {
                 case "force" when splitArgs.Length > 1 && splitArgs[1].ToLower() is "set": {
                     var character = PluginService.Objects.LocalPlayer;
                     if (character == null) {
-                        PluginService.Chat.PrintError($"Unable to use set command. Character not found.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use set command. Character not found."), Name);
                         return;
                     }
                     
@@ -370,7 +371,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     }
 
                     if (!Config.TryGetOrAddCharacter(characterName, homeWorld, out var characterConfig) || characterConfig == null) {
-                        PluginService.Chat.PrintError($"Unable to use set command. Config failure.", Name);
+                        PluginService.Chat.PrintError(Loc.T("Unable to use set command. Config failure."), Name);
                         return;
                     }
                     
@@ -399,7 +400,7 @@ public unsafe class Plugin : IDalamudPlugin {
                             titleText = a;
 
                             if (titleText.Length > MaxTitleLength) {
-                                PluginService.Chat.PrintError($"Title is too long: '{a}'. (Max {MaxTitleLength})", Name);
+                                PluginService.Chat.PrintError(Loc.F("Title is too long: '{0}'. (Max {1})", a, MaxTitleLength), Name);
                                 return;
                             }
                             
@@ -425,7 +426,7 @@ public unsafe class Plugin : IDalamudPlugin {
                         if (colorArg.Length == 6 && colorArg.All(chr => chr is >= '0' and <= '9' or >= 'a' and <= 'f')) {
 
                             if (color != null && glow != null) {
-                                PluginService.Chat.PrintError($"Duplicate Option in Set: '{a}'", Name);
+                                PluginService.Chat.PrintError(Loc.F("Duplicate Option in Set: '{0}'", a), Name);
                                 HelpForceSet();
                                 return;
                             }
@@ -452,7 +453,7 @@ public unsafe class Plugin : IDalamudPlugin {
                         
                         if (arg is "p" or "prefix" or "pre") {
                             if (prefix != null) {
-                                PluginService.Chat.PrintError($"Duplicate Option in Set: '{a}'", Name);
+                                PluginService.Chat.PrintError(Loc.F("Duplicate Option in Set: '{0}'", a), Name);
                                 HelpForceSet();
                                 return;
                             }
@@ -463,7 +464,7 @@ public unsafe class Plugin : IDalamudPlugin {
 
                         if (arg is "s" or "suffix") {
                             if (prefix != null) {
-                                PluginService.Chat.PrintError($"Duplicate Option in Set: '{a}'", Name);
+                                PluginService.Chat.PrintError(Loc.F("Duplicate Option in Set: '{0}'", a), Name);
                                 HelpForceSet();
                                 return;
                             }
@@ -476,7 +477,7 @@ public unsafe class Plugin : IDalamudPlugin {
                             continue;
                         }
                         
-                        PluginService.Chat.PrintError($"Invalid Option in Set: '{a}'", Name);
+                        PluginService.Chat.PrintError(Loc.F("Invalid Option in Set: '{0}'", a), Name);
                         HelpForceSet();
                         return;
                     }
@@ -490,7 +491,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     characterConfig.Override.GradientAnimationStyle = gradientAnimationStyle;
 
                     if (!silent) {
-                        PluginService.Chat.Print(new SeStringBuilder().AddText($"Set {character.Name.TextValue}'s title to ").Append(characterConfig.Override.ToSeString(animate: false)).Build());
+                        PluginService.Chat.Print(new SeStringBuilder().AddText(Loc.F("Set {0}'s title to ", character.Name.TextValue)).Append(characterConfig.Override.ToSeString(animate: false)).Build());
                     }
                     
                     return;
@@ -528,14 +529,14 @@ public unsafe class Plugin : IDalamudPlugin {
                                     if (worldRow is { } world) {
                                         serverId = world.RowId;
                                     } else {
-                                        PluginService.Chat.PrintError($"World not found: '{serverName}'", Name);
+                                        PluginService.Chat.PrintError(Loc.F("World not found: '{0}'", serverName), Name);
                                         return;
                                     }
                                 }
                             }
 
                             if (PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(serverId) == null) {
-                                PluginService.Chat.PrintError($"World not found: 'World#{serverId}'", Name);
+                                PluginService.Chat.PrintError(Loc.F("World not found: 'World#{0}'", serverId), Name);
                                 return;
                             }
                             
@@ -553,7 +554,7 @@ public unsafe class Plugin : IDalamudPlugin {
                 case "help":
                     goto ShowHelp;
                 default: 
-                    PluginService.Chat.PrintError($"Invalid Subcommand: '{args}'", Name);
+                    PluginService.Chat.PrintError(Loc.F("Invalid Subcommand: '{0}'", args), Name);
                     ShowHelp:
                     HelpToggle();
                     HelpForceSet();
@@ -804,6 +805,7 @@ public unsafe class Plugin : IDalamudPlugin {
 
         PluginService.Commands.RemoveHandler("/honorific");
         windowSystem.RemoveAllWindows();
+        Loc.Dispose();
 
         PluginService.PluginInterface.SavePluginConfig(Config);
     }

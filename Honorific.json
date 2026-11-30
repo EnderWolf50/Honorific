@@ -2,8 +2,8 @@
   "Author": "Caraxi",
   "Name": "Honorific",
   "RepoUrl": "https://github.com/Caraxi/Honorific",
-  "Punchline": "Customized titles for you and yours.",
-  "Description": "Assign custom titles to players.",
+  "Punchline": "為你與你重視的人自訂稱號。",
+  "Description": "為玩家指派自訂稱號。",
   "InternalName": "Honorific",
   "ApplicableVersion": "any"
 }

@@ -38,7 +38,7 @@ public class CharacterConfig {
                 var regex = new Regex(searchString[6..]);
                 return AllTitles.Where(t => t.Title != null && regex.IsMatch(t.Title)).ToList();
             } catch (Exception ex) {
-                PluginService.Chat.PrintError($"Error processing regex search. {ex.Message}", "Honorific");
+                PluginService.Chat.PrintError(Loc.F("Error processing regex search. {0}", ex.Message), "Honorific");
                 return [];
             }
         }

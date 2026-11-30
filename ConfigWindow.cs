@@ -77,7 +77,7 @@ public class ConfigWindow : Window {
                 }
                 
                 if (ImGui.BeginPopupContextItem(id)) {
-                    if (ImGui.Selectable($"Remove '{name} @ {world.Value.Name.ExtractText()}' from Config")) {
+                    if (ImGui.Selectable(Loc.F("Remove '{0} @ {1}' from Config", name, world.Value.Name.ExtractText()))) {
                         characters.Remove(name);
                         if (selectedCharacter == characterConfig) selectedCharacter = null;
                         if (characters.Count == 0) {
@@ -85,7 +85,7 @@ public class ConfigWindow : Window {
                         }
                     }
 
-                    if (PluginService.PlayerState.ContentId != 0 && ImGui.Selectable($"Identify as '{name} @ {world.Value.Name.ExtractText()}'")) {
+                    if (PluginService.PlayerState.ContentId != 0 && ImGui.Selectable(Loc.F("Identify as '{0} @ {1}'", name, world.Value.Name.ExtractText()))) {
                         config.IdentifyAs[PluginService.PlayerState.ContentId] = (name, world.Value.RowId);
                     }
                     
@@ -98,7 +98,7 @@ public class ConfigWindow : Window {
 
         
         if (Plugin.IsDebug && Plugin.IpcAssignedTitles.Count > 0) {
-            ImGui.TextDisabled("[DEBUG] IPC Assignments");
+            ImGui.TextDisabled(Loc.T("[DEBUG] IPC Assignments"));
             ImGui.Separator();
 
             foreach (var objectId in Plugin.IpcAssignedTitles.Keys.ToArray()) {
@@ -141,10 +141,10 @@ public class ConfigWindow : Window {
                 var homeWorld = PluginService.Objects.LocalPlayer?.HomeWorld.RowId ?? 0;
                 
                 if (config.IdentifyAs.TryGetValue(PluginService.PlayerState.ContentId, out var identifyAs)) {
-                    var worldName = PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(identifyAs.Item2)?.Name.ExtractText() ?? $"UnknownWorld#{identifyAs.Item2}";
-                    ImGui.Text("Current Identity:");
+                    var worldName = PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(identifyAs.Item2)?.Name.ExtractText() ?? Loc.F("UnknownWorld#{0}", identifyAs.Item2);
+                    ImGui.Text(Loc.T("Current Identity:"));
                     ImGui.SameLine();
-                    if (ImGui.SmallButton("Reset")) {
+                    if (ImGui.SmallButton(Loc.T("Reset"))) {
                         config.IdentifyAs.Remove(PluginService.PlayerState.ContentId);
                     } else {
                         (name, homeWorld) = identifyAs;
@@ -174,7 +174,7 @@ public class ConfigWindow : Window {
                     }
                 }
                 
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add current character");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add current character"));
                 
                 ImGui.SameLine();
                 if (ImGuiComponents.IconButton(FontAwesomeIcon.DotCircle)) {
@@ -182,7 +182,7 @@ public class ConfigWindow : Window {
                         config.TryAddCharacter(pc.Name.TextValue, pc.HomeWorld.RowId);
                     }
                 }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add targeted character");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add targeted character"));
                 ImGui.SameLine();
             }
             
@@ -191,17 +191,17 @@ public class ConfigWindow : Window {
                 selectedName = string.Empty;
                 selectedWorld = 0;
             }
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Plugin Options");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Plugin Options"));
             iconButtonSize = ImGui.GetItemRectSize() + ImGui.GetStyle().ItemSpacing;
             
             if (!config.HideKofi) {
                 ImGui.SameLine();
                 if (kofiButtonOffset > 0) ImGui.SetCursorPosX(MathF.Max(ImGui.GetCursorPosX(), charListSize - kofiButtonOffset + ImGui.GetStyle().WindowPadding.X));
-                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Coffee, "Support", new Vector4(1, 0.35f, 0.35f, 1f), new Vector4(1, 0.35f, 0.35f, 0.9f), new Vector4(1, 0.35f, 0.35f, 75f))) {
+                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Coffee, Loc.T("Support"), new Vector4(1, 0.35f, 0.35f, 1f), new Vector4(1, 0.35f, 0.35f, 0.9f), new Vector4(1, 0.35f, 0.35f, 75f))) {
                     Util.OpenLink("https://ko-fi.com/Caraxi");
                 }
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Support on Ko-fi");
+                    ImGui.SetTooltip(Loc.T("Support on Ko-fi"));
                 }
                 kofiButtonOffset = ImGui.GetItemRectSize().X;
             }
@@ -235,7 +235,7 @@ public class ConfigWindow : Window {
                         if (!isTitleVisible) {
                             var groupName = PluginService.Data.GetExcelSheet<Addon>()!.GetRow(optionGroupNameId)!.Text.ToDalamudString().TextValue;
                             var settingName = PluginService.Data.GetExcelSheet<Addon>()!.GetRow(7706)!.Text.ToDalamudString().TextValue;
-                            var text = $"The title of this character is currently hidden by the game options:\n\t{groupName} / {settingName}";
+                            var text = Loc.F("The title of this character is currently hidden by the game options:\n\t{0} / {1}", groupName, settingName);
                             var textSize = ImGui.CalcTextSize(text);
                             ImGui.PushStyleVar(ImGuiStyleVar.ChildBorderSize, 3);
                             ImGui.PushStyleColor(ImGuiCol.Border, 0x880000FF);
@@ -249,10 +249,10 @@ public class ConfigWindow : Window {
                     }
                 }
                 
-                if (Plugin.IsDebug && ImGui.TreeNode("DEBUG INFO")) {
+                if (Plugin.IsDebug && ImGui.TreeNode(Loc.T("DEBUG INFO"))) {
                     
                     if (activePlayer is IPlayerCharacter pc && plugin.TryGetTitle(pc, out var expectedTitle) && expectedTitle != null) {
-                        ImGui.TextDisabled($"Active Object: {activePlayer}");
+                        ImGui.TextDisabled(Loc.F("Active Object: {0}", activePlayer));
                         unsafe {
                             var raptureAtkModule = Framework.Instance()->GetUIModule()->GetRaptureAtkModule();
                             var titleVisible = false;
@@ -260,36 +260,36 @@ public class ConfigWindow : Window {
                                 var npi = raptureAtkModule->NamePlateInfoEntries.GetPointer(i);
                                 if (npi->ObjectId.ObjectId == pc.EntityId) {
                                     titleVisible = true;
-                                    ImGui.Text($"NamePlateStruct: [{(ulong)npi:X}] for {npi->ObjectId.ObjectId:X8}");
+                                    ImGui.Text(Loc.F("NamePlateStruct: [{0:X}] for {1:X8}", (ulong)npi, npi->ObjectId.ObjectId));
                                     Util.ShowStruct(*npi, (ulong) npi, true, [$"{(ulong)npi:X}"]);
 
                                     var expectedTitleSeString = expectedTitle.ToSeString(expectedTitle.IsOriginal || !config.DisableQuotes, config.ShowColoredTitles, config.EnableAnimation);
 
                                     var currentTitle = MemoryHelper.ReadSeString(&npi->DisplayTitle);
-                                    ImGui.Text($"Current Title:");
+                                    ImGui.Text(Loc.T("Current Title:"));
                                     ImGui.Indent();
                                     foreach(var p in currentTitle.Payloads) ImGui.Text($"{p}");
                                     ImGui.Unindent();
                                     var titleDisplayed = Plugin.DisplayedTitles.TryGetValue(activePlayer.GameObjectId, out var dalamudDisplayedTitle);
                                     if (titleDisplayed) {
-                                        ImGui.Text("Displayed Title:");
+                                        ImGui.Text(Loc.T("Displayed Title:"));
                                         ImGui.SameLine();
-                                        ImGui.TextDisabled("According to Dalamud");
+                                        ImGui.TextDisabled(Loc.T("According to Dalamud"));
                                         ImGui.Indent();
                                         if (dalamudDisplayedTitle.Visible) {
                                             foreach(var p in dalamudDisplayedTitle.Title.Payloads) ImGui.Text($"{p}");
                                         } else {
-                                            ImGui.Text("Title is Hidden");
+                                            ImGui.Text(Loc.T("Title is Hidden"));
                                         }
                                         
                                         ImGui.Unindent();
                                     }
                                     
-                                    ImGui.Text($"Expected Title:");
+                                    ImGui.Text(Loc.T("Expected Title:"));
                                     ImGui.Indent();
                                     foreach(var p in expectedTitleSeString.Payloads) ImGui.Text($"{p}");
                                     ImGui.Unindent();
-                                    ImGui.Text($"Titles Match?: {currentTitle.IsSameAs(expectedTitleSeString, out _)}");
+                                    ImGui.Text(Loc.F("Titles Match?: {0}", currentTitle.IsSameAs(expectedTitleSeString, out _)));
                                     if (titleDisplayed) {
                                         ImGui.SameLine();
                                         ImGui.Text("/");
@@ -300,20 +300,20 @@ public class ConfigWindow : Window {
                             }
 
                             if (!titleVisible) {
-                                ImGui.Text("Title not currently visible.");
+                                ImGui.Text(Loc.T("Title not currently visible."));
                             }
                             
                         }
                     } else {
-                        ImGui.TextDisabled("Character is not currently in world.");
+                        ImGui.TextDisabled(Loc.T("Character is not currently in world."));
                     }
 
                     ImGui.TreePop();
                 }
                 
                 if (activePlayer != null && Plugin.IpcAssignedTitles.TryGetValue(activePlayer.EntityId, out var title)) {
-                    ImGui.Text("This character's title is currently assigned by another plugin.");
-                    if (Plugin.IsDebug && ImGui.Button("Clear IPC Assignment")) {
+                    ImGui.Text(Loc.T("This character's title is currently assigned by another plugin."));
+                    if (Plugin.IsDebug && ImGui.Button(Loc.T("Clear IPC Assignment"))) {
                         Plugin.IpcAssignedTitles.Remove(activePlayer.EntityId);
                     }
                     
@@ -321,11 +321,11 @@ public class ConfigWindow : Window {
                     
                     if (ImGui.BeginTable("TitlesTable", config.ShowColoredTitles ? 5 : 3)) {
                         ImGui.TableSetupColumn("##enable", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3);
-                        ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
-                        ImGui.TableSetupColumn("Prefix", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                        ImGui.TableSetupColumn(Loc.T("Title"), ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
+                        ImGui.TableSetupColumn(Loc.T("Prefix"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
                         if (config.ShowColoredTitles) {
-                            ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
-                            ImGui.TableSetupColumn("Glow", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                            ImGui.TableSetupColumn(Loc.T("Colour"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                            ImGui.TableSetupColumn(Loc.T("Glow"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
                         }
                         ImGui.TableSetupColumn("##condition", ImGuiTableColumnFlags.WidthStretch);
                         ImGui.TableHeadersRow();
@@ -343,7 +343,7 @@ public class ConfigWindow : Window {
                 
                 
                 
-                if (ImGui.Button("Export Titles to Clipboard")) {
+                if (ImGui.Button(Loc.T("Export Titles to Clipboard"))) {
                     var export = JsonConvert.SerializeObject(selectedCharacter);
                     using var str = new MemoryStream();
                     using (var gzStr = new GZipStream(str, CompressionMode.Compress)) {
@@ -354,7 +354,7 @@ public class ConfigWindow : Window {
                 
                 ImGui.SameLine();
                 using (ImRaii.Disabled(!(ImGui.GetIO().KeyShift ^ (ImGui.GetIO().KeyAlt && ImGui.GetIO().KeyCtrl)))) {
-                    if (ImGui.Button("Import Titles from Clipboard")) {
+                    if (ImGui.Button(Loc.T("Import Titles from Clipboard"))) {
                         try {
                             var b64 = ImGui.GetClipboardText();
                             var bytes = Convert.FromBase64String(b64);
@@ -393,22 +393,22 @@ public class ConfigWindow : Window {
 
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
                     ImGui.BeginTooltip();
-                    ImGui.Text("Hold SHIFT to import titles, keeping existing titles.");
-                    ImGui.TextDisabled("Hold CTRL and ALT to import titles, replacing existing titles.");
+                    ImGui.Text(Loc.T("Hold SHIFT to import titles, keeping existing titles."));
+                    ImGui.TextDisabled(Loc.T("Hold CTRL and ALT to import titles, replacing existing titles."));
                     ImGui.EndTooltip();
                 }
 
                 DrawCharacterView(selectedCharacter, activePlayer, ref modified);
             } else {
                 
-                ImGui.Text("Honorific Options");
+                ImGui.Text(Loc.T("Honorific Options"));
                 ImGui.Separator();
 
-                ImGui.Checkbox("Display Coloured Titles", ref config.ShowColoredTitles);
-                if (config.ShowColoredTitles) ImGui.Checkbox("Allow title animations", ref config.EnableAnimation);
-                ImGui.Checkbox("Display titles in 'Examine' window.", ref config.ApplyToInspect);
-                ImGui.Checkbox("Display preview in config window.", ref config.DisplayPreviewInConfigWindow);
-                ImGui.Checkbox("Attempt to reduce nameplate flashing", ref config.EnableAntiFlashing);
+                ImGui.Checkbox(Loc.T("Display Coloured Titles"), ref config.ShowColoredTitles);
+                if (config.ShowColoredTitles) ImGui.Checkbox(Loc.T("Allow title animations"), ref config.EnableAnimation);
+                ImGui.Checkbox(Loc.T("Display titles in 'Examine' window."), ref config.ApplyToInspect);
+                ImGui.Checkbox(Loc.T("Display preview in config window."), ref config.DisplayPreviewInConfigWindow);
+                ImGui.Checkbox(Loc.T("Attempt to reduce nameplate flashing"), ref config.EnableAntiFlashing);
                 
                 if (ImGuiExt.TriStateCheckbox("##HideVanillaAll", out var setAll, config.HideVanillaSelf, config.HideVanillaParty, config.HideVanillaAlliance, config.HideVanillaFriends, config.HideVanillaOther)) {
                     if (setAll != null) {
@@ -421,31 +421,31 @@ public class ConfigWindow : Window {
                 }
                 
                 ImGui.SameLine();
-                if (ImGui.TreeNode("Hide Vanilla Titles")) {
-                    ImGui.Checkbox("Self##HideVanillaSelf", ref config.HideVanillaSelf);
-                    ImGui.Checkbox("Party Members##HideVanillaParty", ref config.HideVanillaParty);
-                    ImGui.Checkbox("Alliance Members##HideVanillaAlliance", ref config.HideVanillaAlliance);
-                    ImGui.Checkbox("Friends##HideVanillaFriends", ref config.HideVanillaFriends);
-                    ImGui.Checkbox("Other Players##HideVanillaOther", ref config.HideVanillaOther);
+                if (ImGui.TreeNode(Loc.T("Hide Vanilla Titles"))) {
+                    ImGui.Checkbox(Loc.T("Self##HideVanillaSelf"), ref config.HideVanillaSelf);
+                    ImGui.Checkbox(Loc.T("Party Members##HideVanillaParty"), ref config.HideVanillaParty);
+                    ImGui.Checkbox(Loc.T("Alliance Members##HideVanillaAlliance"), ref config.HideVanillaAlliance);
+                    ImGui.Checkbox(Loc.T("Friends##HideVanillaFriends"), ref config.HideVanillaFriends);
+                    ImGui.Checkbox(Loc.T("Other Players##HideVanillaOther"), ref config.HideVanillaOther);
                     
                     ImGui.TreePop();
                 }
                 
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Hides titles that were not set by honorific.");
-                ImGui.Checkbox("Hide 《 and 》 from honorific titles.", ref config.DisableQuotes);
-                ImGui.Checkbox("Hide Ko-fi Support button", ref config.HideKofi);
-                if (ImGui.CollapsingHeader("Supporter Options")) {
+                ImGuiComponents.HelpMarker(Loc.T("Hides titles that were not set by honorific."));
+                ImGui.Checkbox(Loc.F("Hide {0} and {1} from honorific titles.", "《", "》"), ref config.DisableQuotes);
+                ImGui.Checkbox(Loc.T("Hide Ko-fi Support button"), ref config.HideKofi);
+                if (ImGui.CollapsingHeader(Loc.T("Supporter Options"))) {
                     using (ImRaii.PushIndent()) {
-                        ImGui.TextWrapped("Supporting me on Ko-fi will allow access to extra features within honorific. I can make no guarantee these features will remain available, but I will do my best.");
-                        if (ImGui.Button("Support Caraxi on Ko-Fi")) {
+                        ImGui.TextWrapped(Loc.T("Supporting me on Ko-fi will allow access to extra features within honorific. I can make no guarantee these features will remain available, but I will do my best."));
+                        if (ImGui.Button(Loc.T("Support Caraxi on Ko-Fi"))) {
                             Util.OpenLink("https://ko-fi.com/Caraxi");
                             showSupporterCheckbox = true;
                         }
 
                         if (showSupporterCheckbox || config.IsSupporter) {
                             showSupporterCheckbox = true;
-                            ImGui.Checkbox("Tick this box to enable supporter only features", ref config.IsSupporter);
+                            ImGui.Checkbox(Loc.T("Tick this box to enable supporter only features"), ref config.IsSupporter);
                         }
                     }
                 }
@@ -454,28 +454,28 @@ public class ConfigWindow : Window {
                 
                 
                 #if DEBUG
-                ImGui.Checkbox("[DEBUG] Open config window on startup", ref config.DebugOpenOnStatup);
+                ImGui.Checkbox(Loc.T("[DEBUG] Open config window on startup"), ref config.DebugOpenOnStatup);
                 #endif
 
-                if (Plugin.IsDebug && ImGui.TreeNode("Debugging")) {
+                if (Plugin.IsDebug && ImGui.TreeNode(Loc.T("Debugging"))) {
                     PerformanceMonitors.DrawTable();
                     ImGui.Separator();
 
                     var target = PluginService.Targets.SoftTarget ?? PluginService.Targets.Target;
                     if (target is IPlayerCharacter pc) {
-                        if (ImGui.Button($"Test SET IPC for '{target.Name.TextValue}'")) {
+                        if (ImGui.Button(Loc.F("Test SET IPC for '{0}'", target.Name.TextValue))) {
                             PluginService.PluginInterface.GetIpcSubscriber<uint, string, object>("Honorific.SetCharacterTitle").InvokeAction(pc.ObjectIndex, JsonConvert.SerializeObject(new TitleData {Color = new Vector3(1, 0, 0), Glow = new Vector3(0, 1, 0), Title = "Test Title", IsPrefix = true}));
                         }
                         
-                        if (ImGui.Button($"Test SET IPC for '{target.Name.TextValue}' with Gradient")) {
+                        if (ImGui.Button(Loc.F("Test SET IPC for '{0}' with Gradient", target.Name.TextValue))) {
                             PluginService.PluginInterface.GetIpcSubscriber<uint, string, object>("Honorific.SetCharacterTitle").InvokeAction(pc.ObjectIndex, JsonConvert.SerializeObject(new TitleData {Color = new Vector3(1, 0, 0), GradientColourSet = Random.Shared.Next(GradientSystem.NumColourSets), GradientAnimationStyle = (GradientAnimationStyle) Random.Shared.Next(0, 2), Title = "Test Title", IsPrefix = true}));
                         }
                                                 
-                        if (ImGui.Button($"Test SET IPC for '{target.Name.TextValue}' with Old Gradient")) {
+                        if (ImGui.Button(Loc.F("Test SET IPC for '{0}' with Old Gradient", target.Name.TextValue))) {
                             PluginService.PluginInterface.GetIpcSubscriber<uint, string, object>("Honorific.SetCharacterTitle").InvokeAction(pc.ObjectIndex, JsonConvert.SerializeObject(new TitleData {Color = new Vector3(1, 0, 0), RainbowMode = Random.Shared.Next(1, 10), Title = "Test Title", IsPrefix = true}));
                         }
                         
-                        if (ImGui.Button($"Test CLEAR IPC for '{target.Name.TextValue}'")) {
+                        if (ImGui.Button(Loc.F("Test CLEAR IPC for '{0}'", target.Name.TextValue))) {
                             PluginService.PluginInterface.GetIpcSubscriber<uint, object>("Honorific.ClearCharacterTitle").InvokeAction(pc.ObjectIndex);
                         }
                         ImGui.Separator();
@@ -488,11 +488,11 @@ public class ConfigWindow : Window {
 
                     if (ImGui.BeginTable("nameplates", 5)) {
                         
-                        ImGui.TableSetupColumn("Index", ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 40);
+                        ImGui.TableSetupColumn(Loc.T("Index"), ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 40);
                         ImGui.TableSetupColumn("ObjectID", ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 120);
-                        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 180);
-                        ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 180);
-                        ImGui.TableSetupColumn("Data", ImGuiTableColumnFlags.WidthStretch);
+                        ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 180);
+                        ImGui.TableSetupColumn(Loc.T("Title"), ImGuiTableColumnFlags.WidthFixed, ImGuiHelpers.GlobalScale * 180);
+                        ImGui.TableSetupColumn(Loc.T("Data"), ImGuiTableColumnFlags.WidthStretch);
 
                         
                         ImGui.TableHeadersRow();
@@ -519,7 +519,7 @@ public class ConfigWindow : Window {
                                 Util.ShowStruct(npi);
                                 var obj = GameObjectManager.Instance()->Objects.GetObjectByGameObjectId(npi->ObjectId);
                                 if (obj == null) {
-                                    ImGui.Text("No Object");
+                                    ImGui.Text(Loc.T("No Object"));
                                 } else {
                                     ImGui.Text(obj->NameString);
                                     ImGui.SameLine();
@@ -535,27 +535,27 @@ public class ConfigWindow : Window {
                 }
 
 
-                if (ImGui.CollapsingHeader("Commands")) {
+                if (ImGui.CollapsingHeader(Loc.T("Commands"))) {
                     
                     using (ImRaii.PushIndent()) {
-                        if (ImGui.CollapsingHeader("Toggle Titles", ImGuiTreeNodeFlags.DefaultOpen)) {
+                        if (ImGui.CollapsingHeader(Loc.T("Toggle Titles"), ImGuiTreeNodeFlags.DefaultOpen)) {
                             using (ImRaii.PushIndent()) {
                                 using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero)) {
                                     ImGui.TextColored(ImGuiColors.DalamudWhite2, "/honorific title");
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudOrange, " <enable|disable|toggle>");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Any one of Enable, Disable, or Toggle");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Any one of Enable, Disable, or Toggle"));
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudViolet, " <title>");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Any configured title on the active character.\nIf multiple titles are configured with the same text, only the first listed will be used.\n\nA titles Unique ID may also be used, which can be obtained by right clicking the enable checkbox.");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Any configured title on the active character.\nIf multiple titles are configured with the same text, only the first listed will be used.\n\nA titles Unique ID may also be used, which can be obtained by right clicking the enable checkbox."));
                                 }
                         
                                 ImGui.Spacing();
-                                ImGui.Text("Enable, Disable, or Toggle a title on the current character.");
+                                ImGui.Text(Loc.T("Enable, Disable, or Toggle a title on the current character."));
                             }
                         }
                         
-                        if (ImGui.CollapsingHeader("Forced Titles", ImGuiTreeNodeFlags.DefaultOpen)) {
+                        if (ImGui.CollapsingHeader(Loc.T("Forced Titles"), ImGuiTreeNodeFlags.DefaultOpen)) {
                             using (ImRaii.PushIndent()) {
                                 
                                 
@@ -564,40 +564,40 @@ public class ConfigWindow : Window {
                                     ImGui.TextColored(ImGuiColors.DalamudWhite2, "/honorific force set");
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudViolet, " <title>");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Title Text");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Title Text"));
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudWhite2, " | ");
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.ParsedPink, "[prefix|suffix]");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("(Optional) Prefix or Suffix\nSets the title to prefix or suffix position.");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("(Optional) Prefix or Suffix\nSets the title to prefix or suffix position."));
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudWhite2, " | ");
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.ParsedPink, "#<HexColor>");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("(Optional) #RRGGBB hex colour code for the main colour of the title.");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("(Optional) #RRGGBB hex colour code for the main colour of the title."));
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.DalamudWhite2, " | ");
                                     ImGui.SameLine();
                                     ImGui.TextColored(ImGuiColors.ParsedPink, "#<HexGlow>");
-                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("(Optional) #RRGGBB hex colour code for the glow colour of the title.\nCan only be used if the main colour is set.");
+                                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("(Optional) #RRGGBB hex colour code for the glow colour of the title.\nCan only be used if the main colour is set."));
                                 }
                                 ImGui.TextColored(ImGuiColors.DalamudWhite2, "/honorific force clear");
                                 
                                 ImGui.Spacing();
 
-                                ImGui.Text("Sets a title that will override all other configured titles.");
+                                ImGui.Text(Loc.T("Sets a title that will override all other configured titles."));
 
 
-                                if (ImGui.TreeNode("Command Generator")) {
+                                if (ImGui.TreeNode(Loc.T("Command Generator"))) {
                                     
                                     var b = false;
                                 
                                     if (ImGui.BeginTable("CommandGeneratorTitleTable", 5)) {
                                         var t = forcedTitleCommandGeneratorTitle;
-                                        ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
-                                        ImGui.TableSetupColumn("Prefix", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
-                                        ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
-                                        ImGui.TableSetupColumn("Glow", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                                        ImGui.TableSetupColumn(Loc.T("Title"), ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
+                                        ImGui.TableSetupColumn(Loc.T("Prefix"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                                        ImGui.TableSetupColumn(Loc.T("Colour"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                                        ImGui.TableSetupColumn(Loc.T("Glow"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
                                         ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthStretch);
                                         ImGui.TableHeadersRow();
                                         DrawTitleCommon(t, ref b);
@@ -644,8 +644,8 @@ public class ConfigWindow : Window {
                     }
                 }
 
-                if (config.IsSupporter && config.ShowGradientBuilder && ImGui.CollapsingHeader("Gradient Builder")) {
-                    ImGui.TextColoredWrapped(ImGuiColors.DalamudGrey, "The Gradient Builder is for me to create new preset designs. It is not intended for use by end users, but I've left it available to allow people to create them to share with me to add. You will not be able to use any gradient you create on a title.");
+                if (config.IsSupporter && config.ShowGradientBuilder && ImGui.CollapsingHeader(Loc.T("Gradient Builder"))) {
+                    ImGui.TextColoredWrapped(ImGuiColors.DalamudGrey, Loc.T("The Gradient Builder is for me to create new preset designs. It is not intended for use by end users, but I've left it available to allow people to create them to share with me to add. You will not be able to use any gradient you create on a title."));
                     GradientSystem.DrawGradientBuilder();
                 }
             }
@@ -668,14 +668,14 @@ public class ConfigWindow : Window {
         if (characterConfig == null) return;
         
         if (ImGui.BeginTable("TitlesTable", config.ShowColoredTitles ? 6 : 4)) {
-            ImGui.TableSetupColumn("Enable", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3);
-            ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
-            ImGui.TableSetupColumn("Prefix", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+            ImGui.TableSetupColumn(Loc.T("Enable"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3);
+            ImGui.TableSetupColumn(Loc.T("Title"), ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
+            ImGui.TableSetupColumn(Loc.T("Prefix"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
             if (config.ShowColoredTitles) {
-                ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
-                ImGui.TableSetupColumn("Glow", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                ImGui.TableSetupColumn(Loc.T("Colour"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
+                ImGui.TableSetupColumn(Loc.T("Glow"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 2);
             }
-            ImGui.TableSetupColumn("Condition", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(Loc.T("Condition"), ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableHeadersRow();
             
             if (characterConfig.Override.Enabled) {
@@ -683,19 +683,19 @@ public class ConfigWindow : Window {
                 // Override Title
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                if (ImGui.Button("Clear##ClearOverride", new Vector2(ImGui.GetContentRegionAvail().X, checkboxSize))) {
+                if (ImGui.Button(Loc.T("Clear##ClearOverride"), new Vector2(ImGui.GetContentRegionAvail().X, checkboxSize))) {
                     characterConfig.Override.Enabled = false;
                     characterConfig.Override.Title = string.Empty;
                 }
 
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Clear the forced title.");
+                    ImGui.SetTooltip(Loc.T("Clear the forced title."));
                 }
                 
                 DrawTitleCommon(characterConfig.Override, ref modified);
-                ImGui.TextDisabled("Override Title");
+                ImGui.TextDisabled(Loc.T("Override Title"));
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Title has been assigned using \"/honorific force set\" command.");
+                    ImGui.SetTooltip(Loc.T("Title has been assigned using \"/honorific force set\" command."));
                 }
                 ImGui.PopID();
                 ImGui.TableNextRow();
@@ -719,7 +719,7 @@ public class ConfigWindow : Window {
 
                 if (ImGui.IsItemHovered() && !ImGui.GetIO().KeyShift) {
                     ImGui.PopFont();
-                    ImGui.SetTooltip("Hold SHIFT to delete.");
+                    ImGui.SetTooltip(Loc.T("Hold SHIFT to delete."));
                     ImGui.PushFont(UiBuilder.IconFont);
                 }
                 ImGui.SameLine();
@@ -760,12 +760,12 @@ public class ConfigWindow : Window {
 
                 if (ImGui.IsItemHovered()) {
                     ImGui.BeginTooltip();
-                    if (isDuplicateEnabled) ImGui.TextColored(ImGuiColors.DalamudRed, "This title will not be used as another title with the same condition precedes it.");
-                    if (isActive) ImGui.TextColored(ImGuiColors.ParsedGreen, "This is the current active title.");
+                    if (isDuplicateEnabled) ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("This title will not be used as another title with the same condition precedes it."));
+                    if (isActive) ImGui.TextColored(ImGuiColors.ParsedGreen, Loc.T("This is the current active title."));
                     
-                    ImGui.Text("Toggle this title");
+                    ImGui.Text(Loc.T("Toggle this title"));
                     ImGui.Spacing();
-                    ImGui.TextDisabled("Right click to copy toggle command.");
+                    ImGui.TextDisabled(Loc.T("Right click to copy toggle command."));
 #if DEBUG
                     ImGui.TextDisabled($"{title.GetUniqueId(characterConfig)}");
 #endif
@@ -778,9 +778,9 @@ public class ConfigWindow : Window {
                 DrawTitleCommon(title, ref modified);
 
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X < 350 * ImGuiHelpers.GlobalScale ? ImGui.GetContentRegionAvail().X : 150 * ImGuiHelpers.GlobalScale);
-                if (ImGui.BeginCombo("##conditionType", title.TitleCondition.GetAttribute<DescriptionAttribute>()?.Description ?? $"{title.TitleCondition}")) {
+                if (ImGui.BeginCombo("##conditionType", Loc.T(title.TitleCondition.GetAttribute<DescriptionAttribute>()?.Description ?? $"{title.TitleCondition}"))) {
                     foreach (var v in Enum.GetValues<TitleConditionType>()) {
-                        if (ImGui.Selectable(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}", v == title.TitleCondition)) {
+                        if (ImGui.Selectable(Loc.T(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == title.TitleCondition)) {
                             if (title.TitleCondition != v) {
                                 title.TitleCondition = v;
                                 title.ConditionParam0 = 0;
@@ -801,7 +801,7 @@ public class ConfigWindow : Window {
                         if (ImGui.GetContentRegionAvail().X < 180 * ImGuiHelpers.GlobalScale) ImGui.NewLine();
                         ImGui.SetNextItemWidth(-1);
                         var selected = PluginService.Data.GetExcelSheet<ClassJob>().GetRowOrDefault((uint)title.ConditionParam0);
-                        if (ImGui.BeginCombo("##conditionClassJob", title.ConditionParam0 == 0 ? "Select..." : selected?.Abbreviation.ExtractText() ?? $"Unknown({title.ConditionParam0}")) {
+                        if (ImGui.BeginCombo("##conditionClassJob", title.ConditionParam0 == 0 ? Loc.T("Select...") : selected?.Abbreviation.ExtractText() ?? Loc.F("Unknown({0}", title.ConditionParam0))) {
                             foreach (var cj in PluginService.Data.GetExcelSheet<ClassJob>()) {
                                 if (cj.RowId == 0) continue;
                                 if (ImGui.Selectable(cj.Abbreviation.ExtractText(), title.ConditionParam0 == cj.RowId)) {
@@ -819,10 +819,10 @@ public class ConfigWindow : Window {
                         ImGui.SameLine();
                         if (ImGui.GetContentRegionAvail().X < 180 * ImGuiHelpers.GlobalScale) ImGui.NewLine();
                         ImGui.SetNextItemWidth(-1);
-                        if (ImGui.BeginCombo("##conditionRole", selected.GetAttribute<DescriptionAttribute>()?.Description ?? $"{selected}")) {
+                        if (ImGui.BeginCombo("##conditionRole", Loc.T(selected.GetAttribute<DescriptionAttribute>()?.Description ?? $"{selected}"))) {
                             foreach (var v in Enum.GetValues<ClassJobRole>()) {
                                 if (v == ClassJobRole.None) continue;
-                                if (ImGui.Selectable(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}", v == selected)) {
+                                if (ImGui.Selectable(Loc.T(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == selected)) {
                                     title.ConditionParam0 = (int) v;
                                 }
                             }
@@ -839,7 +839,7 @@ public class ConfigWindow : Window {
                             var currentGearSet = gearSetModule->GetGearset(title.ConditionParam0);
                             if (currentGearSet != null && currentGearSet->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists)) currentGearSetName = currentGearSet->NameString;
 
-                            if (string.IsNullOrWhiteSpace(currentGearSetName)) currentGearSetName = $"Gear Set #{title.ConditionParam0+1:00}";
+                            if (string.IsNullOrWhiteSpace(currentGearSetName)) currentGearSetName = Loc.F("Gear Set #{0:00}", title.ConditionParam0+1);
 
                             ImGui.SameLine();
                             if (ImGui.GetContentRegionAvail().X < 180 * ImGuiHelpers.GlobalScale) ImGui.NewLine();
@@ -849,7 +849,7 @@ public class ConfigWindow : Window {
                                     var name = string.Empty;
                                     var gearSet = gearSetModule->GetGearset(gearSetIndex);
                                     if (gearSet != null && gearSet->Flags.HasFlag(RaptureGearsetModule.GearsetFlag.Exists)) name = gearSet->NameString;
-                                    if (string.IsNullOrWhiteSpace(name)) name = $"Gear Set #{gearSetIndex+1:00}";
+                                    if (string.IsNullOrWhiteSpace(name)) name = Loc.F("Gear Set #{0:00}", gearSetIndex+1);
 
                                     if (ImGui.Selectable($"[{gearSetIndex+1:00}] {name}", gearSetIndex == title.ConditionParam0)) {
                                         title.ConditionParam0 = gearSetIndex;
@@ -866,9 +866,9 @@ public class ConfigWindow : Window {
                         if (titleSheet == null) break;
                         
                         string GetDisplayTitle(Title? t) {
-                            if (t == null || t?.RowId == 0) return "No Title";
-                            var masc = t?.Masculine.ExtractText() ?? "No Title";
-                            var fem = t?.Feminine.ExtractText() ?? "No Title";
+                            if (t == null || t?.RowId == 0) return Loc.T("No Title");
+                            var masc = t?.Masculine.ExtractText() ?? Loc.T("No Title");
+                            var fem = t?.Feminine.ExtractText() ?? Loc.T("No Title");
                             
                             var display = string.Equals(masc, fem, StringComparison.InvariantCultureIgnoreCase) ? masc : $"{masc} / {fem}";
                             return display;
@@ -889,7 +889,7 @@ public class ConfigWindow : Window {
                             }
                             
                             ImGui.SetNextItemWidth(-1);
-                            ImGui.InputTextWithHint("##gameTitleSearch", "Search...", ref gameTitleSearch, 50);
+                            ImGui.InputTextWithHint("##gameTitleSearch", Loc.T("Search..."), ref gameTitleSearch, 50);
                             
                             if (ImGui.BeginChild("gameTitleScroll", new Vector2(ImGui.GetItemRectSize().X, 250 * ImGuiHelpers.GlobalScale))) {
                                 foreach (var (row, display) in titleSheet.Select(t => ((int)t.RowId, GetDisplayTitle(t))).Where(t => string.IsNullOrWhiteSpace(gameTitleSearch) || t.Item2.Contains(gameTitleSearch, StringComparison.InvariantCultureIgnoreCase)).OrderBy(t => t.Item1 == 0 ? 0 : 1).ThenBy(t => t.Item2, StringComparer.OrdinalIgnoreCase)) {
@@ -921,7 +921,7 @@ public class ConfigWindow : Window {
 
                             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
                                 ImGui.BeginTooltip();
-                                ImGui.Text("Set to current title");
+                                ImGui.Text(Loc.T("Set to current title"));
 
                                 if (activeCharacter is IPlayerCharacter activePlayerCharacter) {
                                     unsafe {
@@ -933,7 +933,7 @@ public class ConfigWindow : Window {
                                     }
                                     
                                 } else {
-                                    ImGui.TextDisabled("Player not visible");
+                                    ImGui.TextDisabled(Loc.T("Player not visible"));
                                 }
                                 
                                 ImGui.EndTooltip();
@@ -952,7 +952,7 @@ public class ConfigWindow : Window {
 
                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 45 * ImGuiHelpers.GlobalScale);
                         var previewName = new StringBuilder();
-                        previewName.Append(currentLocation?.PlaceName.ValueNullable?.Name.ExtractText() ?? "Select Location");
+                        previewName.Append(currentLocation?.PlaceName.ValueNullable?.Name.ExtractText() ?? Loc.T("Select Location"));
                         if (title.LocationCondition.ShouldSerializeWard()) {
                             previewName.Append(" (");
                             if (title.LocationCondition.World != null) {
@@ -963,14 +963,14 @@ public class ConfigWindow : Window {
                             }
                             
                             if (title.LocationCondition.Ward == null) {
-                                previewName.Append("Any Ward");
+                                previewName.Append(Loc.T("Any Ward"));
                             } else {
                                 previewName.Append($"w{title.LocationCondition.Ward + 1}");
                             }
 
                             if (title.LocationCondition.ShouldSerializePlot() && title.LocationCondition.Plot != null) {
                                 if (title.LocationCondition.IsApartment()) {
-                                    previewName.Append(title.LocationCondition.Plot == -126 ? "Sub" : "Main");
+                                    previewName.Append(title.LocationCondition.Plot == -126 ? Loc.T("Sub") : Loc.T("Main"));
                                 } else {
                                     previewName.Append($"p{title.LocationCondition.Plot + 1}");
                                 }
@@ -988,7 +988,7 @@ public class ConfigWindow : Window {
                                 var world = title.LocationCondition.World == null ? null : PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(title.LocationCondition.World.Value);
                                 using (ImRaii.PushColor(ImGuiCol.Border, ImGui.GetColorU32(ImGuiCol.NavHighlight)))
                                 using (ImRaii.PushStyle(ImGuiStyleVar.PopupBorderSize, 2)) {
-                                    if (ImGui.BeginCombo("World", world?.Name.ExtractText() ?? "Any World")) {
+                                    if (ImGui.BeginCombo(Loc.T("World"), world?.Name.ExtractText() ?? Loc.T("Any World"))) {
                                         foreach (var w in PluginService.Data.GetExcelSheet<World>().Where(w => w.IsPlayerWorld()).OrderBy(w => w.Name.ExtractText())) {
                                             if (ImGui.Selectable(w.Name.ExtractText())) {
                                                 title.LocationCondition.World = w.RowId;
@@ -1000,7 +1000,7 @@ public class ConfigWindow : Window {
                                 }
 
                                 var ward = title.LocationCondition.Ward ?? -1;
-                                if (ImGui.SliderInt("Ward", ref ward, -1, 29, ward == -1 ? "Any Ward" : $"Ward {ward + 1}", ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput)) {
+                                if (ImGui.SliderInt(Loc.T("Ward"), ref ward, -1, 29, ward == -1 ? Loc.T("Any Ward") : Loc.F("Ward {0}", ward + 1), ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput)) {
                                     title.LocationCondition.Ward = ward < 0 ? null : ward;
                                 }
                                 
@@ -1011,10 +1011,10 @@ public class ConfigWindow : Window {
                                             -127 => 1,
                                             _ => 0
                                         };
-                                        if (ImGui.SliderInt("Division", ref div, 0, 2, div switch {
-                                                1 => "Main Division",
-                                                2 => "Sub Division",
-                                                _ => "All Divisions"
+                                        if (ImGui.SliderInt(Loc.T("Division"), ref div, 0, 2, div switch {
+                                                1 => Loc.T("Main Division"),
+                                                2 => Loc.T("Sub Division"),
+                                                _ => Loc.T("All Divisions")
                                             }, ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput)) {
                                             title.LocationCondition.Plot = div switch {
                                                 1 => -127,
@@ -1024,14 +1024,14 @@ public class ConfigWindow : Window {
                                         }
                                     } else {
                                         var plot = title.LocationCondition.Plot ?? -1;
-                                        if (ImGui.SliderInt("Plot", ref plot, -1, 59, plot == -1 ? "Any Plot" : $"Plot {plot + 1}")) {
+                                        if (ImGui.SliderInt(Loc.T("Plot"), ref plot, -1, 59, plot == -1 ? Loc.T("Any Plot") : Loc.F("Plot {0}", plot + 1))) {
                                             title.LocationCondition.Plot = plot < 0 ? null : plot;
                                         }
                                     }
                                     
                                     if (title.LocationCondition.ShouldSerializeRoom()) {
                                         var room = title.LocationCondition.Room ?? 0;
-                                        if (ImGui.SliderInt("Room", ref room, 0, title.LocationCondition.IsApartment() ? 90 : 512, room == 0 ? "Any Room" : $"Room {room}", ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput)) {
+                                        if (ImGui.SliderInt(Loc.T("Room"), ref room, 0, title.LocationCondition.IsApartment() ? 90 : 512, room == 0 ? Loc.T("Any Room") : Loc.F("Room {0}", room), ImGuiSliderFlags.AlwaysClamp | ImGuiSliderFlags.NoInput)) {
                                             title.LocationCondition.Room = room <= 0 ? null : room;
                                         }
                                     }
@@ -1085,7 +1085,7 @@ public class ConfigWindow : Window {
 
                             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
                                 ImGui.BeginTooltip();
-                                ImGui.Text("Set to current location");
+                                ImGui.Text(Loc.T("Set to current location"));
                                 ImGui.EndTooltip();
                             }
                         }
@@ -1135,9 +1135,9 @@ public class ConfigWindow : Window {
             
             if (ImGui.IsItemHovered()) {
                 ImGui.BeginTooltip();
-                ImGui.Text("Toggle this title");
+                ImGui.Text(Loc.T("Toggle this title"));
                 ImGui.Spacing();
-                ImGui.TextDisabled("Right click to copy toggle command.");
+                ImGui.TextDisabled(Loc.T("Right click to copy toggle command."));
 #if DEBUG
                 ImGui.TextDisabled($"{characterConfig.DefaultTitle.GetUniqueId(characterConfig)}");
 #endif
@@ -1149,7 +1149,7 @@ public class ConfigWindow : Window {
             
             DrawTitleCommon(characterConfig.DefaultTitle, ref modified);
             
-            ImGui.TextDisabled("Default Title");
+            ImGui.TextDisabled(Loc.T("Default Title"));
             
             ImGui.PopID();
             
@@ -1162,7 +1162,7 @@ public class ConfigWindow : Window {
         ImGui.GetWindowDrawList().AddLine(ImGui.GetCursorScreenPos(), ImGui.GetCursorScreenPos() + ImGui.GetContentRegionAvail() * Vector2.UnitX, ImGui.GetColorU32(ImGuiCol.Separator));
         ImGui.Spacing();
         
-        ImGui.Checkbox("Use Random Titles", ref characterConfig.UseRandom);
+        ImGui.Checkbox(Loc.T("Use Random Titles"), ref characterConfig.UseRandom);
         ImGui.SameLine();
 
         
@@ -1172,39 +1172,39 @@ public class ConfigWindow : Window {
 
         if (ImGui.IsItemHovered()) {
             ImGui.BeginTooltip();
-            ImGui.Text("Using random titles allows your title to be picked from all titles that currently meet their conditions.");
+            ImGui.Text(Loc.T("Using random titles allows your title to be picked from all titles that currently meet their conditions."));
             
-            ImGui.Text("The selected random title will be locked in until its condition is no longer met, allowing another title to be picked.");
+            ImGui.Text(Loc.T("The selected random title will be locked in until its condition is no longer met, allowing another title to be picked."));
             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero)) {
-                ImGui.Text("Using the '");
+                ImGui.Text(Loc.T("Using the '"));
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudViolet, "Next Random");
+                ImGui.TextColored(ImGuiColors.DalamudViolet, Loc.T("Next Random"));
                 ImGui.SameLine();
-                ImGui.Text("' button or command '");
+                ImGui.Text(Loc.T("' button or command '"));
                 ImGui.SameLine();
                 ImGui.TextColored(ImGuiColors.DalamudViolet, "/honorific random");
                 ImGui.SameLine();
-                ImGui.Text("' will force it to pick a new random title.");
+                ImGui.Text(Loc.T("' will force it to pick a new random title."));
             }
            
-            ImGui.TextDisabled("Note: The default title will never be included in the random title selection.");
+            ImGui.TextDisabled(Loc.T("Note: The default title will never be included in the random title selection."));
             ImGui.EndTooltip();
         }
         
         if (characterConfig is { UseRandom: true, ActiveTitle: not null }) {
             ImGui.SameLine();
-            if (ImGui.Button("Next Random")) characterConfig.ActiveTitle = null;
+            if (ImGui.Button(Loc.T("Next Random"))) characterConfig.ActiveTitle = null;
         }
 
         if (characterConfig.UseRandom) {
             using (ImRaii.PushIndent()) {
-                ImGui.Checkbox("Select a new random title on zone change", ref characterConfig.RandomOnZoneChange);
+                ImGui.Checkbox(Loc.T("Select a new random title on zone change"), ref characterConfig.RandomOnZoneChange);
             }
         }
         
         if (activeCharacter != null && Plugin.DisplayedTitles.TryGetValue(activeCharacter.GameObjectId, out var displayedTitle)) {
             ImGui.Separator();
-            ImGui.Text("Current Title: ");
+            ImGui.Text(Loc.T("Current Title: "));
             ImGui.SameLine();
             if (displayedTitle.Visible && activeCharacter is IPlayerCharacter pc) {
                 ImGuiHelpers.SeStringWrapped(displayedTitle.Title.Encode(), new SeStringDrawParams { Color = 0xFFFFFFFF, WrapWidth = float.MaxValue, Font = UiBuilder.DefaultFont, FontSize = UiBuilder.DefaultFontSizePx});
@@ -1212,21 +1212,21 @@ public class ConfigWindow : Window {
                     var expectedTitle = activeTitle.ToSeString(activeTitle.IsOriginal || !config.DisableQuotes, config.ShowColoredTitles, config.EnableAnimation);
                     if (!displayedTitle.Title.IsSameAs(expectedTitle, out _)) {
                         if (delayError.ElapsedMilliseconds > 1000) {
-                            ImGui.Text("Expected Title:");
+                            ImGui.Text(Loc.T("Expected Title:"));
                             ImGui.SameLine();
                             ImGuiHelpers.SeStringWrapped(expectedTitle.Encode(), new SeStringDrawParams { Color = 0xFFFFFFFF, WrapWidth = float.MaxValue, Font = UiBuilder.DefaultFont, FontSize = UiBuilder.DefaultFontSizePx});
                         
                         
-                            ImGui.TextColored(ImGuiColors.DalamudRed, "Honorific appears to be failing to set this characters title.");
-                            ImGui.Text("If this is unexpected, please check the following:");
+                            ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Honorific appears to be failing to set this characters title."));
+                            ImGui.Text(Loc.T("If this is unexpected, please check the following:"));
                             using (ImRaii.PushIndent()) {
                                 if (PluginService.PluginInterface.InstalledPlugins.Any(p => p is { IsLoaded: true, InternalName: "PlayerTags" })) {
-                                    ImGui.Text(" - PlayerTags configuration may be set to override titles.");
+                                    ImGui.Text(Loc.T(" - PlayerTags configuration may be set to override titles."));
                                     ImGui.SameLine();
-                                    ImGuiComponents.HelpMarker("PlayerTags is another plugin known to cause issues with certain configurations and has been detected as installed.\n\nIt is possible to configure PlayerTags in a way that does not conflict with Honorific.");
+                                    ImGuiComponents.HelpMarker(Loc.T("PlayerTags is another plugin known to cause issues with certain configurations and has been detected as installed.\n\nIt is possible to configure PlayerTags in a way that does not conflict with Honorific."));
                                 }
                                 
-                                ImGui.Text(" - Another plugin may be setting the title causing a conflict.");
+                                ImGui.Text(Loc.T(" - Another plugin may be setting the title causing a conflict."));
                                 
                             }
                         }
@@ -1239,17 +1239,17 @@ public class ConfigWindow : Window {
                 
             } else {
                 if (delayError.ElapsedMilliseconds > 1000) {
-                    ImGui.TextColored(ImGuiColors.DalamudYellow, "Title is currently not visible.");
-                    ImGui.Text("If this is unexpected, please check the following:");
+                    ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.T("Title is currently not visible."));
+                    ImGui.Text(Loc.T("If this is unexpected, please check the following:"));
                     using (ImRaii.PushIndent()) {
                         if (PluginService.PluginInterface.InstalledPlugins.Any(p => p is { IsLoaded: true, InternalName: "PlayerTags" })) {
-                            ImGui.Text(" - PlayerTags configuration may be set to hide titles.");
+                            ImGui.Text(Loc.T(" - PlayerTags configuration may be set to hide titles."));
                             ImGui.SameLine();
-                            ImGuiComponents.HelpMarker("PlayerTags is another plugin you have installed.\nAdjust the 'Title Visibility' options.");
+                            ImGuiComponents.HelpMarker(Loc.T("PlayerTags is another plugin you have installed.\nAdjust the 'Title Visibility' options."));
                         }
                         
-                        ImGui.Text(" - Another plugin may be hiding the title.");
-                        ImGui.Text(" - Ensure game options are set to allow this character's title to be displayed.");
+                        ImGui.Text(Loc.T(" - Another plugin may be hiding the title."));
+                        ImGui.Text(Loc.T(" - Ensure game options are set to allow this character's title to be displayed."));
                     }
                 }
             }
@@ -1290,7 +1290,7 @@ public class ConfigWindow : Window {
             }
 
             if (ImGui.IsItemHovered()) {
-                ImGui.SetTooltip("Clear selected colour");
+                ImGui.SetTooltip(Loc.T("Clear selected colour"));
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             }
             var dl = ImGui.GetWindowDrawList();
@@ -1302,14 +1302,14 @@ public class ConfigWindow : Window {
                     ImGui.CloseCurrentPopup();
                 }
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Revert to previous selection");
+                    ImGui.SetTooltip(Loc.T("Revert to previous selection"));
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                 }
             }
             
             ImGui.SameLine();
             
-            if (ImGui.ColorButton("Confirm", new Vector4(editingColour, 1), ImGuiColorEditFlags.NoTooltip, new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetItemRectSize().Y))) {
+            if (ImGui.ColorButton(Loc.T("Confirm"), new Vector4(editingColour, 1), ImGuiColorEditFlags.NoTooltip, new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetItemRectSize().Y))) {
                 color = editingColour;
                 modified = true;
                 ImGui.CloseCurrentPopup();
@@ -1321,8 +1321,8 @@ public class ConfigWindow : Window {
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             }
             
-            var textSize = ImGui.CalcTextSize("Confirm");
-            dl.AddText(ImGui.GetItemRectMin() + size / 2 - textSize / 2, ImGui.ColorConvertFloat4ToU32(new Vector4(editingColour, 1)) ^ 0x00FFFFFF, "Confirm");
+            var textSize = ImGui.CalcTextSize(Loc.T("Confirm"));
+            dl.AddText(ImGui.GetItemRectMin() + size / 2 - textSize / 2, ImGui.ColorConvertFloat4ToU32(new Vector4(editingColour, 1)) ^ 0x00FFFFFF, Loc.T("Confirm"));
             ImGui.ColorPicker3($"##ColorPick", ref editingColour, ImGuiColorEditFlags.NoSidePreview | ImGuiColorEditFlags.NoSmallPreview);
             ImGui.EndCombo();
         }
@@ -1333,10 +1333,10 @@ public class ConfigWindow : Window {
     private bool DrawGradientPicker(CustomTitle title) {
         var modified = false;
         var w = ImGui.CalcItemWidth();
-        if (ImGui.BeginCombo($"##rainbowModeSelect", title.GradientColourSet == null? "Default Glow" : "", ImGuiComboFlags.HeightLargest)) {
+        if (ImGui.BeginCombo($"##rainbowModeSelect", title.GradientColourSet == null? Loc.T("Default Glow") : "", ImGuiComboFlags.HeightLargest)) {
             
 
-            if (ImGui.Selectable("Default Glow", title.GradientColourSet == null, ImGuiSelectableFlags.DontClosePopups)) {
+            if (ImGui.Selectable(Loc.T("Default Glow"), title.GradientColourSet == null, ImGuiSelectableFlags.DontClosePopups)) {
                 ImGui.CloseCurrentPopup();
                 title.RainbowMode = 0;
                 title.GradientColourSet = null;
@@ -1359,7 +1359,7 @@ public class ConfigWindow : Window {
                             }
                             ImGui.SetCursorScreenPos(ImGui.GetItemRectMin() + ImGui.GetStyle().FramePadding);
                             var dl = ImGui.GetWindowDrawList();
-                            var t = new CustomTitle() { Color = title.Color, Title = style.Name, GradientColourSet = i, GradientAnimationStyle = animationStyle};
+                            var t = new CustomTitle() { Color = title.Color, Title = GradientSystem.GetDisplayName(style), GradientColourSet = i, GradientAnimationStyle = animationStyle};
                 
                             ImGuiHelpers.SeStringWrapped(t.ToSeString(false, animate: config.EnableAnimation).Encode(), new SeStringDrawParams { Color = 0xFFFFFFFF, WrapWidth = float.MaxValue, TargetDrawList = dl, Font = UiBuilder.DefaultFont, FontSize = UiBuilder.DefaultFontSizePx});
                             ImGui.NewLine();
@@ -1369,9 +1369,9 @@ public class ConfigWindow : Window {
                     ImGui.EndTabItem();
                 }
                 
-                if (ImGui.BeginTabItem("Wave")) DrawTab(GradientAnimationStyle.Wave);
-                if (ImGui.BeginTabItem("Pulse")) DrawTab(GradientAnimationStyle.Pulse);
-                if (ImGui.BeginTabItem("Static")) DrawTab(GradientAnimationStyle.Static);
+                if (ImGui.BeginTabItem(Loc.T("Wave"))) DrawTab(GradientAnimationStyle.Wave);
+                if (ImGui.BeginTabItem(Loc.T("Pulse"))) DrawTab(GradientAnimationStyle.Pulse);
+                if (ImGui.BeginTabItem(Loc.T("Static"))) DrawTab(GradientAnimationStyle.Static);
                 
                 ImGui.EndTabBar();
             }
@@ -1381,7 +1381,7 @@ public class ConfigWindow : Window {
 
         if (title.GradientColourSet != null) {
             var style = GradientSystem.GetStyle(title.GradientColourSet.Value, title.GradientAnimationStyle);
-            var rainbowModeTitle = new CustomTitle() { Color = title.Color, GradientAnimationStyle = title.GradientAnimationStyle, GradientColourSet = title.GradientColourSet, Title = style?.Name ?? "Invalid Style" };
+            var rainbowModeTitle = new CustomTitle() { Color = title.Color, GradientAnimationStyle = title.GradientAnimationStyle, GradientColourSet = title.GradientColourSet, Title = style != null ? GradientSystem.GetDisplayName(style) : Loc.T("Invalid Style") };
             ImGui.SetCursorScreenPos(ImGui.GetItemRectMin() + ImGui.GetStyle().FramePadding);
                 
             ImGuiHelpers.SeStringWrapped(rainbowModeTitle.ToSeString(false, config.EnableAnimation).Encode(), new SeStringDrawParams { Color = 0xFFFFFFFF, WrapWidth = float.MaxValue, TargetDrawList = ImGui.GetWindowDrawList(), Font = UiBuilder.DefaultFont, FontSize = UiBuilder.DefaultFontSizePx});
@@ -1443,7 +1443,7 @@ public class ConfigWindow : Window {
                 }
 
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Clear selected colour");
+                    ImGui.SetTooltip(Loc.T("Clear selected colour"));
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                 }
                 var dl = ImGui.GetWindowDrawList();
@@ -1455,14 +1455,14 @@ public class ConfigWindow : Window {
                         ImGui.CloseCurrentPopup();
                     }
                     if (ImGui.IsItemHovered()) {
-                        ImGui.SetTooltip("Revert to previous selection");
+                        ImGui.SetTooltip(Loc.T("Revert to previous selection"));
                         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                     }
                 }
                 
                 ImGui.SameLine();
                 
-                if (ImGui.ColorButton("Confirm", new Vector4(editingColour, 1), ImGuiColorEditFlags.NoTooltip, new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetItemRectSize().Y))) {
+                if (ImGui.ColorButton(Loc.T("Confirm"), new Vector4(editingColour, 1), ImGuiColorEditFlags.NoTooltip, new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetItemRectSize().Y))) {
                     color = editingColour;
                     modified = true;
                     ImGui.CloseCurrentPopup();
@@ -1474,8 +1474,8 @@ public class ConfigWindow : Window {
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                 }
                 
-                var textSize = ImGui.CalcTextSize("Confirm");
-                dl.AddText(ImGui.GetItemRectMin() + size / 2 - textSize / 2, ImGui.ColorConvertFloat4ToU32(new Vector4(editingColour, 1)) ^ 0x00FFFFFF, "Confirm");
+                var textSize = ImGui.CalcTextSize(Loc.T("Confirm"));
+                dl.AddText(ImGui.GetItemRectMin() + size / 2 - textSize / 2, ImGui.ColorConvertFloat4ToU32(new Vector4(editingColour, 1)) ^ 0x00FFFFFF, Loc.T("Confirm"));
                 ImGui.ColorPicker3($"##ColorPick", ref editingColour, ImGuiColorEditFlags.NoSidePreview | ImGuiColorEditFlags.NoSmallPreview);
             }
 

@@ -156,7 +156,7 @@ public static class GradientBuilder {
     public static void Draw() {
         using var _ = ImRaii.PushId("GradientBuilder");
         
-        if (ImGui.SmallButton("Spread") && FixedColours.Count > 2) {
+        if (ImGui.SmallButton(Loc.T("Spread")) && FixedColours.Count > 2) {
             var step = (double)ushort.MaxValue / (FixedColours.Count - 1);
             var i = 0;
             foreach (var a in FixedColours.OrderBy(f => f.Position)) {
@@ -168,7 +168,7 @@ public static class GradientBuilder {
         }
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100);
-        if (ImGui.SliderInt("Mode", ref Mode, 0, 1)) {
+        if (ImGui.SliderInt(Loc.T("Mode"), ref Mode, 0, 1)) {
             GenerateStyle();
         }
         
@@ -263,17 +263,17 @@ public static class GradientBuilder {
                 ImGui.SetNextItemWidth(300);
 
                 using (ImRaii.Disabled(editing == null || editing.Position == 0 || editing.Position == ushort.MaxValue)) {
-                    if (ImGui.SmallButton("Delete Node") && editing != null) {
+                    if (ImGui.SmallButton(Loc.T("Delete Node")) && editing != null) {
                         FixedColours.Remove(editing);
                     }
                 }
                 
                 using (ImRaii.Disabled(editing == null || editing.Position is 0 or ushort.MaxValue)) { 
-                    edited |= ImGui.SliderFloat("Position", ref position, 0, 100, "%.1f");
+                    edited |= ImGui.SliderFloat(Loc.T("Position"), ref position, 0, 100, "%.1f");
                 }
                 
                 ImGui.SetNextItemWidth(300);
-                edited |= ImGui.ColorPicker4("Colour", ref colour, ImGuiColorEditFlags.NoAlpha);
+                edited |= ImGui.ColorPicker4(Loc.T("Colour"), ref colour, ImGuiColorEditFlags.NoAlpha);
         
                 if (edited && editing != null && Editing != Guid.Empty) {
                     FixedColours.Remove(editing);
@@ -293,15 +293,15 @@ public static class GradientBuilder {
             ImGui.Separator();
             using (ImRaii.Group()) {
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.SliderInt("Export Steps", ref Length, 32, 512)) {
+                if (ImGui.SliderInt(Loc.T("Export Steps"), ref Length, 32, 512)) {
                     GenerateStyle();
                 }
 
                 ImGui.SetNextItemWidth(200);
 
-                if (ImGui.BeginCombo("Preview Animation Style", $"{AnimationStyle}")) {
+                if (ImGui.BeginCombo(Loc.T("Preview Animation Style"), Loc.T($"{AnimationStyle}"))) {
                     foreach (var e in Enum.GetValues<GradientAnimationStyle>()) {
-                        if (ImGui.Selectable($"{e}##gradientAnimationStyle+{e}", AnimationStyle == e)) {
+                        if (ImGui.Selectable(Loc.T($"{e}##gradientAnimationStyle+{e}"), AnimationStyle == e)) {
                             AnimationStyle = e;
                             GenerateStyle();
                         }
@@ -311,12 +311,12 @@ public static class GradientBuilder {
                 }
         
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.InputText("Preview Text", ref PreviewText, 32)) {
+                if (ImGui.InputText(Loc.T("Preview Text"), ref PreviewText, 32)) {
                     GenerateStyle();
                 }
             
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.ColorEdit3("Preview Colour", ref PreviewTextColour, ImGuiColorEditFlags.NoInputs)) {
+                if (ImGui.ColorEdit3(Loc.T("Preview Colour"), ref PreviewTextColour, ImGuiColorEditFlags.NoInputs)) {
                     GenerateStyle();
                 }
             }
@@ -339,7 +339,7 @@ public static class GradientBuilder {
 
                 
                 
-                if (ImGui.Button("Export JSON")) {
+                if (ImGui.Button(Loc.T("Export JSON"))) {
                     var data = new {
                         Colours = FixedColours.GroupBy(c => c.Position).Where(g => g.Key != ushort.MaxValue).OrderBy(g => g.Key).ToDictionary(g => g.Key.ToString("00000"), c => string.Join(',', c.Select(colour => UintToRGB(colour.Colour).ToHexColorCode()))),
                         Mode
@@ -351,7 +351,7 @@ public static class GradientBuilder {
 
                 ImGui.SameLine();
                 
-                if (ImGui.Button("Import Style")) {
+                if (ImGui.Button(Loc.T("Import Style"))) {
                     try {
                         var clipboard = ImGui.GetClipboardText().Trim();
                         if (clipboard.StartsWith('{') && clipboard.EndsWith('}')) {
@@ -395,7 +395,7 @@ public static class GradientBuilder {
                     }
                 }
                 
-                if (ImGui.GetIO().KeyShift && ImGui.Button("Export for Production")) {
+                if (ImGui.GetIO().KeyShift && ImGui.Button(Loc.T("Export for Production"))) {
                     var bytes = GeneratedStyle.Colours.Cast<byte>().ToArray();
                     var b64 = Convert.ToBase64String(bytes);
                     ImGui.SetClipboardText(b64);
@@ -405,11 +405,11 @@ public static class GradientBuilder {
                 if (eid != null) {
                     if (Plugin.IpcAssignedTitles.ContainsKey(eid.Value)) {
                                     
-                        if (ImGui.Button("Clear Preview")) {
+                        if (ImGui.Button(Loc.T("Clear Preview"))) {
                             Plugin.IpcAssignedTitles.Remove(eid.Value);
                         }
                     } else {
-                        if (ImGui.Button("Preview on Self")) {
+                        if (ImGui.Button(Loc.T("Preview on Self"))) {
                             Plugin.IpcAssignedTitles[eid.Value] = previewTitle;
                         }
                     }
