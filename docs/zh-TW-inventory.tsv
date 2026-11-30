@@ -36,7 +36,7 @@ b4b9761a50	ConfigWindow.cs	263	translate	P2	NamePlateStruct: [{0:X}] for {1:X8}	
 5f8be15d78	ConfigWindow.cs	269	translate	P2	Current Title:	Current Title=目前稱號#Addon:1482:0	目前稱號：	
 d1729349ee	ConfigWindow.cs	271	preserve	-	{0}			
 a321ca7611	ConfigWindow.cs	275	translate	P2	Displayed Title:		顯示的稱號：	
-da3669f5fc	ConfigWindow.cs	277	translate	P2	According to Dalamud		依據 Dalamud	
+da3669f5fc	ConfigWindow.cs	277	translate	P2	According to Dalamud	Dalamud=Dalamud#glossary	依據 Dalamud	
 1ae0212410	ConfigWindow.cs	280	preserve	-	{0}			
 f67ab1016a	ConfigWindow.cs	282	translate	P2	Title is Hidden	!Hidden=隱藏資源#Addon:627:0	稱號已隱藏	
 5a6f082a4a	ConfigWindow.cs	288	translate	P2	Expected Title:		預期稱號：	
@@ -65,9 +65,9 @@ a3bc299aca	ConfigWindow.cs	404	translate	P1	Honorific Options		Honorific 選項
 7ff1236138	ConfigWindow.cs	408	translate	P1	Allow title animations		允許稱號動畫	
 e7acdd9a8c	ConfigWindow.cs	409	translate	P1	Display titles in 'Examine' window.	Examine=查看#Addon:58:0	在「查看」視窗中顯示稱號。	
 0b1fc56f9c	ConfigWindow.cs	410	translate	P1	Display preview in config window.	!Display Preview=佈置時進行預覽#Addon:6839:0;!Display Preview=佈置前進行預覽#Addon:15538:0	在設定視窗中顯示預覽。	
-eacdd0cceb	ConfigWindow.cs	411	translate	P1	Attempt to reduce nameplate flashing		嘗試減少名牌閃爍	glossary: nameplate=名牌
+eacdd0cceb	ConfigWindow.cs	411	translate	P1	Attempt to reduce nameplate flashing	nameplate=名牌#glossary	嘗試減少名牌閃爍	glossary: nameplate=名牌
 b369a54ddc	ConfigWindow.cs	413	internal-id	-	##HideVanillaAll			
-d7d4bd5ab6	ConfigWindow.cs	424	translate	P1	Hide Vanilla Titles	Titles=稱號#Addon:1480:0	隱藏原生稱號	glossary: vanilla=原生
+d7d4bd5ab6	ConfigWindow.cs	424	translate	P1	Hide Vanilla Titles	Titles=稱號#Addon:1480:0;vanilla=原生#glossary	隱藏原生稱號	glossary: vanilla=原生
 7cde1f6970	ConfigWindow.cs	425	translate	P1	Self	Self=自己#Addon:3991:0	自己	
 104666ae1a	ConfigWindow.cs	426	translate	P1	Party Members	Party Members=小隊隊員#Addon:960:0	小隊隊員	
 3256e04c33	ConfigWindow.cs	427	translate	P1	Alliance Members	Alliance Members=團隊隊員#Addon:2051:0	團隊隊員	
@@ -258,7 +258,7 @@ e39805ae88	ConfigWindow.cs	1181	translate	P1	Next Random		下一個隨機稱號
 3b009f0048	ConfigWindow.cs	1187	translate	P1	' will force it to pick a new random title.		」可強制挑選新的隨機稱號。	
 0810d678ea	ConfigWindow.cs	1190	translate	P1	Note: The default title will never be included in the random title selection.		注意：預設稱號永遠不會被納入隨機稱號的挑選範圍。	
 0d7b423ac1	ConfigWindow.cs	1196	translate	P1	Next Random		下一個隨機稱號	
-fc3af02a62	ConfigWindow.cs	1201	translate	P1	Select a new random title on zone change		切換區域時選擇新的隨機稱號	
+fc3af02a62	ConfigWindow.cs	1201	translate	P1	Select a new random title on zone change	zone=區域#glossary	切換區域時選擇新的隨機稱號	
 d18e635364	ConfigWindow.cs	1207	translate	P1	Current Title: 	Current Title=目前稱號#Addon:1482:0	目前稱號：	
 893a8e7849	ConfigWindow.cs	1215	translate	P1	Expected Title:		預期稱號：	
 09c6d236d0	ConfigWindow.cs	1220	translate	P0	Honorific appears to be failing to set this characters title.		Honorific 似乎無法為此角色設定稱號。	
