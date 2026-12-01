@@ -25,7 +25,7 @@ f8e2cca4db	ClassJobRole.cs	54	translate	P1	Crafter	Crafter=能工巧匠#Addon:12
 0f83191a99	ConfigWindow.cs	101	translate	P2	[DEBUG] IPC Assignments		[DEBUG] IPC 指派	
 6e31784104	ConfigWindow.cs	111	preserve	-	{0}			
 c400c13a43	ConfigWindow.cs	138	internal-id	-	character_select			
-9932de8642	ConfigWindow.cs	144	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知 World#{0}	
+9932de8642	ConfigWindow.cs	144	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知伺服器#{0}	
 01d06c69a2	ConfigWindow.cs	145	translate	P1	Current Identity:		目前身分：	
 94b8159216	ConfigWindow.cs	147	translate	P1	Reset		重設	
 a71ab199a5	ConfigWindow.cs	151	preserve	-	\t{0}\n\t\t@ {1}			
@@ -225,8 +225,8 @@ d44a8eef4e	ConfigWindow.cs	932	preserve	-	\t{0}\t
 27fc10d538	ConfigWindow.cs	975	translate	P1	p{0}		{0}號	
 42982dfd20	ConfigWindow.cs	979	translate	P1	r{0}		{0}號房	
 fe6adde77e	ConfigWindow.cs	986	internal-id	-				
-84252d0c79	ConfigWindow.cs	991	translate	P1	World	World=World#Addon:13634:0	World	
-492908e239	ConfigWindow.cs	991	translate	P1	Any World	World=World#Addon:13634:0	任意 World	
+84252d0c79	ConfigWindow.cs	991	translate	P1	World	World=World#Addon:13634:0	伺服器	
+492908e239	ConfigWindow.cs	991	translate	P1	Any World	World=World#Addon:13634:0	任意伺服器	
 582d71a1d9	ConfigWindow.cs	1003	translate	P1	Ward	Ward=區#Addon:6351:0	區	
 02d7300276	ConfigWindow.cs	1003	translate	P1	Any Ward	Ward=區#Addon:6351:0	任意區	
 cde6d30c1b	ConfigWindow.cs	1003	translate	P1	Ward {0}	Ward=區#Addon:6351:0	第 {0} 區	
@@ -421,7 +421,7 @@ a1724fdef2	ListCache.cs	14	preserve	-	TerritoryType#{0}			fallback TerritoryType
 b23b8dfb3c	PerformanceMonitors.cs	38	translate	P1	Ticks		Ticks	
 76edbe85c1	PerformanceMonitors.cs	39	translate	P1	Milliseconds		毫秒	
 1228bb74cc	PerformanceMonitors.cs	45	preserve	-	{0}			
-b312aa66d5	PerformanceMonitors.cs	46	preserve	-	{0: 0.000}ms			ms numeric format
+b312aa66d5	PerformanceMonitors.cs	46	translate	P2	{0: 0.000}ms		{0: 0.000} 毫秒	kept decision 766
 4417a36d81	PerformanceMonitors.cs	47	preserve	-	{0}			
 122e8e9d4e	PerformanceMonitors.cs	50	preserve	-	{0}			
 1b4fd41360	PerformanceMonitors.cs	57	preserve	-	PerformanceMonitor.Draw			
@@ -518,8 +518,8 @@ d5d400326e	Plugin.cs	480	translate	P0	Invalid Option in Set: '{0}'		Set 中有�
 65c44fa69a	Plugin.cs	499	preserve	-	identity			
 834cae68aa	Plugin.cs	507	preserve	-	reset			
 0726a9518a	Plugin.cs	511	preserve	-	set			
-dc2e7f09b4	Plugin.cs	532	translate	P0	World not found: '{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：「{0}」	
-ce0b7bf11e	Plugin.cs	539	translate	P0	World not found: 'World#{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：「World#{0}」	
+dc2e7f09b4	Plugin.cs	532	translate	P0	World not found: '{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到伺服器：「{0}」	
+ce0b7bf11e	Plugin.cs	539	translate	P0	World not found: 'World#{0}'	World=World#Addon:13634:0;!Not Found=不存在#OnlineStatus:9:6	找不到伺服器：「伺服器#{0}」	
 a2c9b794d6	Plugin.cs	551	preserve	-	togglegradientbuilder			
 d1c303ce3e	Plugin.cs	554	preserve	-	help			
 7e39407b03	Plugin.cs	557	translate	P0	Invalid Subcommand: '{0}'		無效的子指令：「{0}」	

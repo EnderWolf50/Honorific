@@ -43,7 +43,7 @@ public static class PerformanceMonitors {
     private static void DisplayValue(long ticks) {
         var text = _displayType switch {
             DisplayType.Ticks => $"{ticks}",
-            DisplayType.Milliseconds => $"{ticks / (float)TimeSpan.TicksPerMillisecond : 0.000}ms",
+            DisplayType.Milliseconds => Loc.F("{0: 0.000}ms", ticks / (float)TimeSpan.TicksPerMillisecond),
             _ => $"{ticks}"
         };
         
