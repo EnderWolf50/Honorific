@@ -780,7 +780,7 @@ public class ConfigWindow : Window {
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X < 350 * ImGuiHelpers.GlobalScale ? ImGui.GetContentRegionAvail().X : 150 * ImGuiHelpers.GlobalScale);
                 if (ImGui.BeginCombo("##conditionType", title.TitleCondition.GetDisplayName())) {
                     foreach (var v in Enum.GetValues<TitleConditionType>()) {
-                        if (ImGui.Selectable(v.GetDisplayName(), v == title.TitleCondition)) {
+                        if (ImGui.Selectable(Loc.Label(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == title.TitleCondition)) {
                             if (title.TitleCondition != v) {
                                 title.TitleCondition = v;
                                 title.ConditionParam0 = 0;
@@ -822,7 +822,7 @@ public class ConfigWindow : Window {
                         if (ImGui.BeginCombo("##conditionRole", selected.GetDisplayName())) {
                             foreach (var v in Enum.GetValues<ClassJobRole>()) {
                                 if (v == ClassJobRole.None) continue;
-                                if (ImGui.Selectable(v.GetDisplayName(), v == selected)) {
+                                if (ImGui.Selectable(Loc.Label(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == selected)) {
                                     title.ConditionParam0 = (int) v;
                                 }
                             }

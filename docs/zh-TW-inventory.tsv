@@ -190,10 +190,12 @@ a1e3c53deb	ConfigWindow.cs	766	translate	P1	Toggle this title		切換此稱號
 61d11cb385	ConfigWindow.cs	770	preserve	-	{0}			
 bcfef0c303	ConfigWindow.cs	775	preserve	-	/honorific title toggle {0}			
 13045b19b7	ConfigWindow.cs	781	internal-id	-				
+040b5c689e	ConfigWindow.cs	783	preserve	-	{0}			
 4f0356ff80	ConfigWindow.cs	804	internal-id	-				
 3fd16b0716	ConfigWindow.cs	804	translate	P1	Select...		選擇...	
 dff380053e	ConfigWindow.cs	804	translate	P1	Unknown({0}		未知({0}	
 d813c8c5fb	ConfigWindow.cs	822	internal-id	-				
+68b7153c3d	ConfigWindow.cs	825	preserve	-	{0}			
 72b47076d8	ConfigWindow.cs	842	translate	P1	Gear Set #{0:00}	Gear Set=套裝#Addon:756:0	套裝 #{0:00}	
 947f8d2102	ConfigWindow.cs	847	internal-id	-				
 3007b87954	ConfigWindow.cs	847	preserve	-	[{0}] {1}			
@@ -204,12 +206,12 @@ d813c8c5fb	ConfigWindow.cs	822	internal-id	-
 1da7b19623	ConfigWindow.cs	871	translate	P1	No Title		無稱號	
 49e12fa841	ConfigWindow.cs	873	preserve	-	{0} / {1}			
 fd85469a0c	ConfigWindow.cs	884	internal-id	-				
-040b5c689e	ConfigWindow.cs	884	preserve	-	{0}			
+74765fbd4c	ConfigWindow.cs	884	preserve	-	{0}			
 344c444180	ConfigWindow.cs	892	internal-id	-				
 a1b52ed09c	ConfigWindow.cs	892	translate	P1	Search...		搜尋...	
 9fafe04c41	ConfigWindow.cs	894	internal-id	-	gameTitleScroll			
-68b7153c3d	ConfigWindow.cs	898	preserve	-	{0}			
-74765fbd4c	ConfigWindow.cs	914	preserve	-	{0}			
+3c89da585d	ConfigWindow.cs	898	preserve	-	{0}			
+42d869eed1	ConfigWindow.cs	914	preserve	-	{0}			
 434475e59e	ConfigWindow.cs	924	translate	P1	Set to current title	Current Title=目前稱號#Addon:1482:0	設為目前稱號	
 d44a8eef4e	ConfigWindow.cs	932	preserve	-	\t{0}\t			
 1af5350aaa	ConfigWindow.cs	936	translate	P1	Player not visible	Player=玩家#Addon:973:0	無法看見玩家	
@@ -240,21 +242,21 @@ ea5943493a	ConfigWindow.cs	1027	translate	P1	Plot	!Plot=地壟#Addon:14312:0	地
 9fee46c336	ConfigWindow.cs	1034	translate	P1	Room {0}		{0} 號房間	
 41cc7b5992	ConfigWindow.cs	1049	internal-id	-				
 8d9fe1c509	ConfigWindow.cs	1050	internal-id	-	locationScroll			
-3c89da585d	ConfigWindow.cs	1053	preserve	-	{0}			
+b9352edff3	ConfigWindow.cs	1053	preserve	-	{0}			
 6742fb7a8e	ConfigWindow.cs	1062	preserve	-	[{0}]			
 ddda9ddb91	ConfigWindow.cs	1063	preserve	-	[{0}]			
-42d869eed1	ConfigWindow.cs	1074	preserve	-	{0}			
+1cc1882baf	ConfigWindow.cs	1074	preserve	-	{0}			
 34051cc3bf	ConfigWindow.cs	1088	translate	P1	Set to current location		設為目前地點	
 ba2914b4a9	ConfigWindow.cs	1111	internal-id	-	title_default			
-b9352edff3	ConfigWindow.cs	1118	preserve	-	{0}			
+0fb186cc0c	ConfigWindow.cs	1118	preserve	-	{0}			
 9e982edaab	ConfigWindow.cs	1131	internal-id	-				
 4a2a71605d	ConfigWindow.cs	1138	translate	P1	Toggle this title		切換此稱號	
 9c51fed62f	ConfigWindow.cs	1140	translate	P1	Right click to copy toggle command.		右鍵點擊以複製切換指令。	
-1cc1882baf	ConfigWindow.cs	1142	preserve	-	{0}			
+336556a51d	ConfigWindow.cs	1142	preserve	-	{0}			
 a96452bb82	ConfigWindow.cs	1147	preserve	-	/honorific title toggle {0}			
 2b2f68dfac	ConfigWindow.cs	1152	translate	P1	Default Title		預設稱號	
 6e11e29f33	ConfigWindow.cs	1165	translate	P1	Use Random Titles	Titles=稱號#Addon:1480:0	使用隨機稱號	
-0fb186cc0c	ConfigWindow.cs	1170	preserve	-	{0}			
+fb5f087f09	ConfigWindow.cs	1170	preserve	-	{0}			
 3a3bc892e8	ConfigWindow.cs	1175	translate	P1	Using random titles allows your title to be picked from all titles that currently meet their conditions.		使用隨機稱號可從所有目前符合條件的稱號中隨機挑選。	
 9d9256031f	ConfigWindow.cs	1177	translate	P1	The selected random title will be locked in until its condition is no longer met, allowing another title to be picked.	Condition=條件#Addon:3625:0	選中的隨機稱號會維持鎖定，直到其條件不再符合時才會挑選下一個稱號。	
 5e208ec8b9	ConfigWindow.cs	1179	translate	P1	Using the '		使用「	
@@ -331,33 +333,34 @@ f46a3e6aa3	CustomTitle.cs	205	internal-id	-	MatchesConditionCheck:{0}			Performa
 bf1c6be2e1	Gradient/GradientAnimationStyle.cs	11	translate	P1	Pulse		脈動	
 c40b15fd53	Gradient/GradientAnimationStyle.cs	12	translate	P1	Wave		波浪	
 3beec0a06c	Gradient/GradientAnimationStyle.cs	13	translate	P1	Static		靜態	
-ad0b7eaf96	Gradient/GradientBuilder.cs	22	preserve	-	Preview Title			static field fallback; localized on first Draw()
+ad0b7eaf96	Gradient/GradientBuilder.cs	22	preserve	-	Preview Title			static field fallback; follows the language in Draw() while untouched
+c48acb796a	Gradient/GradientBuilder.cs	23	preserve	-	Preview Title			the English default the preview text is compared against
 21e03e9607	Gradient/GradientBuilder.cs	87	log	-	Failed to get pair at position: {0}			
 8ca1150b53	Gradient/GradientBuilder.cs	104	internal-id	-	Generated Style			internal style name, never rendered
-f190ed9364	Gradient/GradientBuilder.cs	160	translate	P1	Preview Title		預覽稱號	
-ef620b66e6	Gradient/GradientBuilder.cs	162	internal-id	-	GradientBuilder			
-4218279978	Gradient/GradientBuilder.cs	164	translate	P1	Spread		均分	
-4317967a9d	Gradient/GradientBuilder.cs	176	translate	P1	Mode		模式	
-b83de6d52a	Gradient/GradientBuilder.cs	234	preserve	-	@ {0}%			
-e496899177	Gradient/GradientBuilder.cs	271	translate	P1	Delete Node	!node=採集點#glossary	刪除節點	
-7159f6a1ba	Gradient/GradientBuilder.cs	277	translate	P1	Position		位置	
-2aca54d06c	Gradient/GradientBuilder.cs	277	preserve	-	%.1f			
-6c0eba36c8	Gradient/GradientBuilder.cs	281	translate	P1	Colour		顏色	
-1716d1ef0c	Gradient/GradientBuilder.cs	301	translate	P1	Export Steps		匯出階數	
-596789e71b	Gradient/GradientBuilder.cs	307	translate	P1	Preview Animation Style		預覽動畫樣式	
-a75b84c675	Gradient/GradientBuilder.cs	309	preserve	-	{0}			
-565bcfd7c6	Gradient/GradientBuilder.cs	319	translate	P1	Preview Text		預覽文字	
-5e5e1f99e8	Gradient/GradientBuilder.cs	324	translate	P1	Preview Colour		預覽顏色	
-6495f1bf9b	Gradient/GradientBuilder.cs	347	translate	P1	Export JSON		匯出 JSON	
-ca9b89385e	Gradient/GradientBuilder.cs	349	preserve	-	00000			
-7d0eb2a406	Gradient/GradientBuilder.cs	359	translate	P1	Import Style		匯入樣式	
-c132d1cd89	Gradient/GradientBuilder.cs	364	preserve	-	00000			
-faa22fdbf5	Gradient/GradientBuilder.cs	387	internal-id	-	Import			internal style name, never rendered
-85901e6ab7	Gradient/GradientBuilder.cs	403	translate	P1	Export for Production		匯出為正式版格式	
-4e2eb577dd	Gradient/GradientBuilder.cs	413	translate	P1	Clear Preview		清除預覽	
-fa40265e17	Gradient/GradientBuilder.cs	417	translate	P1	Preview on Self	Self=自己#Addon:3991:0	在自己身上預覽	
-9cd1ba5278	Gradient/GradientBuilder.cs	437	internal-id	-				
-1ac221b536	Gradient/GradientBuilder.cs	443	preserve	-	@ {0}%			
+f190ed9364	Gradient/GradientBuilder.cs	159	translate	P1	Preview Title		預覽稱號	
+ef620b66e6	Gradient/GradientBuilder.cs	163	internal-id	-	GradientBuilder			
+4218279978	Gradient/GradientBuilder.cs	165	translate	P1	Spread		均分	
+4317967a9d	Gradient/GradientBuilder.cs	177	translate	P1	Mode		模式	
+b83de6d52a	Gradient/GradientBuilder.cs	235	preserve	-	@ {0}%			
+e496899177	Gradient/GradientBuilder.cs	272	translate	P1	Delete Node	!node=採集點#glossary	刪除節點	
+7159f6a1ba	Gradient/GradientBuilder.cs	278	translate	P1	Position		位置	
+2aca54d06c	Gradient/GradientBuilder.cs	278	preserve	-	%.1f			
+6c0eba36c8	Gradient/GradientBuilder.cs	282	translate	P1	Colour		顏色	
+1716d1ef0c	Gradient/GradientBuilder.cs	302	translate	P1	Export Steps		匯出階數	
+596789e71b	Gradient/GradientBuilder.cs	308	translate	P1	Preview Animation Style		預覽動畫樣式	
+a75b84c675	Gradient/GradientBuilder.cs	310	preserve	-	{0}			
+565bcfd7c6	Gradient/GradientBuilder.cs	320	translate	P1	Preview Text		預覽文字	
+5e5e1f99e8	Gradient/GradientBuilder.cs	325	translate	P1	Preview Colour		預覽顏色	
+6495f1bf9b	Gradient/GradientBuilder.cs	348	translate	P1	Export JSON		匯出 JSON	
+ca9b89385e	Gradient/GradientBuilder.cs	350	preserve	-	00000			
+7d0eb2a406	Gradient/GradientBuilder.cs	360	translate	P1	Import Style		匯入樣式	
+c132d1cd89	Gradient/GradientBuilder.cs	365	preserve	-	00000			
+faa22fdbf5	Gradient/GradientBuilder.cs	388	internal-id	-	Import			internal style name, never rendered
+85901e6ab7	Gradient/GradientBuilder.cs	404	translate	P1	Export for Production		匯出為正式版格式	
+4e2eb577dd	Gradient/GradientBuilder.cs	414	translate	P1	Clear Preview		清除預覽	
+fa40265e17	Gradient/GradientBuilder.cs	418	translate	P1	Preview on Self	Self=自己#Addon:3991:0	在自己身上預覽	
+9cd1ba5278	Gradient/GradientBuilder.cs	438	internal-id	-				
+1ac221b536	Gradient/GradientBuilder.cs	444	preserve	-	@ {0}%			
 702067e00d	Gradient/GradientSystem.cs	10	preserve	-	#{0:X2}{1:X2}{2:X2}			
 8e1630c50c	Gradient/GradientSystem.cs	47	translate	P1	Pride Rainbow		驕傲彩虹	wrapped at use: Gradient/GradientSystem.cs:132
 2a0b5b8db6	Gradient/GradientSystem.cs	47	preserve	-	5AMD6RsC7TMC8ksB92MB/HsA/5EA/6IA/7IA/8MA/9QA/+UA5+MEutAKjr0RYaoYNZYeCIMlAHlFAG9rAGaRAF23AFTdAkv9FkXnKj/RPjm8UjOmZi2QcymCcymCcymCcymCcymCcymCZi2QUjOmPjm8Kj/RFkXnAkv9AFTdAF23AGaRAG9rAHlFCIMlNZYeYaoYjr0RutAK5+ME/+UA/9QA/8MA/7IA/6IA/5EA/HsA92MB8ksB7TMC6RsC5AMD			base64 gradient data
@@ -415,7 +418,7 @@ d91b08c782	IpcProvider.cs	101	log	-	Report Local Title Changed: {0}
 e575d3b9eb	IpcProvider.cs	132	translate	P2	No Reported Data		沒有回報的資料	
 ddcc3352cf	IpcProvider.cs	136	translate	P2	Reported IPC Data		已回報的 IPC 資料	
 a1724fdef2	ListCache.cs	14	preserve	-	TerritoryType#{0}			fallback TerritoryType ID
-b23b8dfb3c	PerformanceMonitors.cs	38	translate	P1	Ticks		刻度	
+b23b8dfb3c	PerformanceMonitors.cs	38	translate	P1	Ticks		Ticks	
 76edbe85c1	PerformanceMonitors.cs	39	translate	P1	Milliseconds		毫秒	
 1228bb74cc	PerformanceMonitors.cs	45	preserve	-	{0}			
 b312aa66d5	PerformanceMonitors.cs	46	preserve	-	{0: 0.000}ms			ms numeric format

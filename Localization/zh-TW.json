@@ -190,7 +190,7 @@
   "This title will not be accepted by {0} and will prevent syncing of your character.\nPlease do not use URLs in your title.": "此稱號不會被 {0} 接受，並會導致你的角色無法同步。\n請勿在稱號中使用網址。",
   "This title will not be used as another title with the same condition precedes it.": "此稱號不會生效，因為前方已有另一個相同條件的稱號。",
   "Tick this box to enable supporter only features": "勾選此方塊以啟用贊助者專屬功能",
-  "Ticks": "刻度",
+  "Ticks": "Ticks",
   "Title": "稱號",
   "Title Text": "稱號文字",
   "Title has been assigned using \"/honorific force set\" command.": "此稱號已透過 \"/honorific force set\" 指令指派。",

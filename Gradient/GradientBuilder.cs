@@ -20,7 +20,7 @@ public static class GradientBuilder {
     public static int Mode = 0;
     public static GradientAnimationStyle AnimationStyle = GradientAnimationStyle.Wave;
     public static string PreviewText = "Preview Title";
-    private static bool previewTextLocalized;
+    private static string previewTextDefault = "Preview Title";
     public static Vector3 PreviewTextColour = Vector3.Zero;
     
     public class FixedColour(ushort position, uint colour) {
@@ -155,10 +155,11 @@ public static class GradientBuilder {
     }
 
     public static void Draw() {
-        if (!previewTextLocalized) {
-            previewTextLocalized = true;
-            PreviewText = Loc.T("Preview Title");
-        }
+        // The preview text follows the language for as long as it still holds the untouched default.
+        var localizedDefault = Loc.T("Preview Title");
+        if (PreviewText == previewTextDefault)
+            PreviewText = localizedDefault;
+        previewTextDefault = localizedDefault;
         using var _ = ImRaii.PushId("GradientBuilder");
         
         if (ImGui.SmallButton(Loc.T("Spread")) && FixedColours.Count > 2) {
@@ -306,7 +307,7 @@ public static class GradientBuilder {
 
                 if (ImGui.BeginCombo(Loc.T("Preview Animation Style"), AnimationStyle.GetDisplayName())) {
                     foreach (var e in Enum.GetValues<GradientAnimationStyle>()) {
-                        if (ImGui.Selectable($"{e.GetDisplayName()}##gradientAnimationStyle+{e}", AnimationStyle == e)) {
+                        if (ImGui.Selectable(Loc.Label($"{e}##gradientAnimationStyle+{e}"), AnimationStyle == e)) {
                             AnimationStyle = e;
                             GenerateStyle();
                         }

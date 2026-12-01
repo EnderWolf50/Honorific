@@ -64,7 +64,7 @@ public static class PerformanceMonitors {
         ImGui.SetNextItemWidth(150);
         if (ImGui.BeginCombo(Loc.T("Display Type"), GetDisplayTypeName(_displayType))) {
             foreach (var e in Enum.GetValues<DisplayType>()) {
-                if (ImGui.Selectable($"{GetDisplayTypeName(e)}##{e}", _displayType == e)) _displayType = e;
+                if (ImGui.Selectable(Loc.Label($"{e}"), _displayType == e)) _displayType = e;
             }
             ImGui.EndCombo();
         }
