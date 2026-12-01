@@ -41,4 +41,18 @@ public static class ClassJobRoleExtenstion {
             _ => false
         };
     }
+
+    public static string GetDisplayName(this ClassJobRole role) => role switch {
+        ClassJobRole.None => Loc.T("None"),
+        ClassJobRole.Tank => Loc.T("Tank"),
+        ClassJobRole.Healer => Loc.T("Healer"),
+        ClassJobRole.DPS => Loc.T("DPS"),
+        ClassJobRole.NonCombat => Loc.T("Crafter / Gatherer"),
+        ClassJobRole.MeleeDPS => Loc.T("Melee DPS"),
+        ClassJobRole.RangedPhysicalDPS => Loc.T("Ranged Physical DPS"),
+        ClassJobRole.RangedMagicalDPS => Loc.T("Ranged Magical DPS"),
+        ClassJobRole.Crafter => Loc.T("Crafter"),
+        ClassJobRole.Gatherer => Loc.T("Gatherer"),
+        _ => role.ToString(),
+    };
 }

@@ -4,10 +4,20 @@ efd06bd163	CharacterConfig.cs	35	parser	-	meta:default
 8a3445ed24	CharacterConfig.cs	36	parser	-	regex:			
 b68840e1bc	CharacterConfig.cs	41	translate	P0	Error processing regex search. {0}		處理正規表達式搜尋時發生錯誤。{0}	
 07c9e2faba	CharacterConfig.cs	41	preserve	-	Honorific			
-e153e3e373	ClassJobRole.cs	11	translate	P1	Crafter / Gatherer	Crafter=能工巧匠#Addon:1294:0;Gatherer=大地使者#Addon:1295:0	能工巧匠 / 大地使者	wrapped at use: ConfigWindow.cs:825
-2803f7f6e6	ClassJobRole.cs	14	translate	P1	Melee DPS	Melee DPS=近戰職業#Addon:1084:0	近戰職業	wrapped at use: ConfigWindow.cs:825
-b218cc0d35	ClassJobRole.cs	17	translate	P1	Ranged Physical DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程物理職業	wrapped at use: ConfigWindow.cs:825; game term Physical Ranged DPS=遠程物理職業#Addon:1085:0
-87eb9415d0	ClassJobRole.cs	20	translate	P1	Ranged Magical DPS	Magical=魔法#Addon:13101:0;!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程魔法職業	wrapped at use: ConfigWindow.cs:825; game term Magical Ranged DPS=遠程魔法職業#Addon:1086:0
+e153e3e373	ClassJobRole.cs	11	preserve	-	Crafter / Gatherer			DescriptionAttribute metadata; UI uses GetDisplayName
+2803f7f6e6	ClassJobRole.cs	14	preserve	-	Melee DPS			DescriptionAttribute metadata; UI uses GetDisplayName
+b218cc0d35	ClassJobRole.cs	17	preserve	-	Ranged Physical DPS			DescriptionAttribute metadata; UI uses GetDisplayName
+87eb9415d0	ClassJobRole.cs	20	preserve	-	Ranged Magical DPS			DescriptionAttribute metadata; UI uses GetDisplayName
+f0b6a21782	ClassJobRole.cs	46	translate	P1	None		無	
+51be15c1cb	ClassJobRole.cs	47	translate	P1	Tank	Tank=防護職業#Addon:1082:0	防護職業	
+9add2abff4	ClassJobRole.cs	48	translate	P1	Healer	Healer=治療職業#Addon:1083:0	治療職業	
+584a027beb	ClassJobRole.cs	49	translate	P1	DPS	DPS=進攻職業#Addon:2786:0	進攻職業	
+189a11d778	ClassJobRole.cs	50	translate	P1	Crafter / Gatherer	Crafter=能工巧匠#Addon:1294:0;Gatherer=大地使者#Addon:1295:0	能工巧匠 / 大地使者	
+ecf0eebade	ClassJobRole.cs	51	translate	P1	Melee DPS	Melee DPS=近戰職業#Addon:1084:0	近戰職業	
+2fa1fe99de	ClassJobRole.cs	52	translate	P1	Ranged Physical DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程物理職業	game term Physical Ranged DPS=遠程物理職業#Addon:1085:0
+ec855c852d	ClassJobRole.cs	53	translate	P1	Ranged Magical DPS	Magical=魔法#Addon:13101:0;!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	遠程魔法職業	game term Magical Ranged DPS=遠程魔法職業#Addon:1086:0
+f8e2cca4db	ClassJobRole.cs	54	translate	P1	Crafter	Crafter=能工巧匠#Addon:1294:0	能工巧匠	
+61a7b33a9a	ClassJobRole.cs	55	translate	P1	Gatherer	Gatherer=大地使者#Addon:1295:0	大地使者	
 570618caaa	ConfigWindow.cs	66	preserve	-	{0}			
 3a11fe267e	ConfigWindow.cs	70	preserve	-	{0}##{1}			
 16f3d0ce77	ConfigWindow.cs	80	translate	P1	Remove '{0} @ {1}' from Config		從設定中移除「{0} @ {1}」	
@@ -180,14 +190,10 @@ a1e3c53deb	ConfigWindow.cs	766	translate	P1	Toggle this title		切換此稱號
 61d11cb385	ConfigWindow.cs	770	preserve	-	{0}			
 bcfef0c303	ConfigWindow.cs	775	preserve	-	/honorific title toggle {0}			
 13045b19b7	ConfigWindow.cs	781	internal-id	-				
-040b5c689e	ConfigWindow.cs	781	preserve	-	{0}			
-68b7153c3d	ConfigWindow.cs	783	preserve	-	{0}			
 4f0356ff80	ConfigWindow.cs	804	internal-id	-				
 3fd16b0716	ConfigWindow.cs	804	translate	P1	Select...		選擇...	
 dff380053e	ConfigWindow.cs	804	translate	P1	Unknown({0}		未知({0}	
 d813c8c5fb	ConfigWindow.cs	822	internal-id	-				
-74765fbd4c	ConfigWindow.cs	822	preserve	-	{0}			
-3c89da585d	ConfigWindow.cs	825	preserve	-	{0}			
 72b47076d8	ConfigWindow.cs	842	translate	P1	Gear Set #{0:00}	Gear Set=套裝#Addon:756:0	套裝 #{0:00}	
 947f8d2102	ConfigWindow.cs	847	internal-id	-				
 3007b87954	ConfigWindow.cs	847	preserve	-	[{0}] {1}			
@@ -198,12 +204,12 @@ d813c8c5fb	ConfigWindow.cs	822	internal-id	-
 1da7b19623	ConfigWindow.cs	871	translate	P1	No Title		無稱號	
 49e12fa841	ConfigWindow.cs	873	preserve	-	{0} / {1}			
 fd85469a0c	ConfigWindow.cs	884	internal-id	-				
-42d869eed1	ConfigWindow.cs	884	preserve	-	{0}			
+040b5c689e	ConfigWindow.cs	884	preserve	-	{0}			
 344c444180	ConfigWindow.cs	892	internal-id	-				
 a1b52ed09c	ConfigWindow.cs	892	translate	P1	Search...		搜尋...	
 9fafe04c41	ConfigWindow.cs	894	internal-id	-	gameTitleScroll			
-b9352edff3	ConfigWindow.cs	898	preserve	-	{0}			
-1cc1882baf	ConfigWindow.cs	914	preserve	-	{0}			
+68b7153c3d	ConfigWindow.cs	898	preserve	-	{0}			
+74765fbd4c	ConfigWindow.cs	914	preserve	-	{0}			
 434475e59e	ConfigWindow.cs	924	translate	P1	Set to current title	Current Title=目前稱號#Addon:1482:0	設為目前稱號	
 d44a8eef4e	ConfigWindow.cs	932	preserve	-	\t{0}\t			
 1af5350aaa	ConfigWindow.cs	936	translate	P1	Player not visible	Player=玩家#Addon:973:0	無法看見玩家	
@@ -211,11 +217,11 @@ d44a8eef4e	ConfigWindow.cs	932	preserve	-	\t{0}\t
 42f1596472	ConfigWindow.cs	957	preserve	-	 (			
 707e41ad02	ConfigWindow.cs	961	preserve	-	{0}, 			
 470af57884	ConfigWindow.cs	966	translate	P1	Any Ward	Ward=區#Addon:6351:0	任意區	
-92da18f2b8	ConfigWindow.cs	968	preserve	-	w{0}			
+92da18f2b8	ConfigWindow.cs	968	translate	P1	w{0}		第{0}區	
 19db0c1b2b	ConfigWindow.cs	973	translate	P1	Sub		擴建區	PlaceName:1162:0 擴建區
 4fadc8a5ac	ConfigWindow.cs	973	translate	P1	Main		主區	
-27fc10d538	ConfigWindow.cs	975	preserve	-	p{0}			
-42982dfd20	ConfigWindow.cs	979	preserve	-	r{0}			
+27fc10d538	ConfigWindow.cs	975	translate	P1	p{0}		{0}號	
+42982dfd20	ConfigWindow.cs	979	translate	P1	r{0}		{0}號房	
 fe6adde77e	ConfigWindow.cs	986	internal-id	-				
 84252d0c79	ConfigWindow.cs	991	translate	P1	World	World=World#Addon:13634:0	World	
 492908e239	ConfigWindow.cs	991	translate	P1	Any World	World=World#Addon:13634:0	任意 World	
@@ -234,21 +240,21 @@ ea5943493a	ConfigWindow.cs	1027	translate	P1	Plot	!Plot=地壟#Addon:14312:0	地
 9fee46c336	ConfigWindow.cs	1034	translate	P1	Room {0}		{0} 號房間	
 41cc7b5992	ConfigWindow.cs	1049	internal-id	-				
 8d9fe1c509	ConfigWindow.cs	1050	internal-id	-	locationScroll			
-0fb186cc0c	ConfigWindow.cs	1053	preserve	-	{0}			
+3c89da585d	ConfigWindow.cs	1053	preserve	-	{0}			
 6742fb7a8e	ConfigWindow.cs	1062	preserve	-	[{0}]			
 ddda9ddb91	ConfigWindow.cs	1063	preserve	-	[{0}]			
-336556a51d	ConfigWindow.cs	1074	preserve	-	{0}			
+42d869eed1	ConfigWindow.cs	1074	preserve	-	{0}			
 34051cc3bf	ConfigWindow.cs	1088	translate	P1	Set to current location		設為目前地點	
 ba2914b4a9	ConfigWindow.cs	1111	internal-id	-	title_default			
-fb5f087f09	ConfigWindow.cs	1118	preserve	-	{0}			
+b9352edff3	ConfigWindow.cs	1118	preserve	-	{0}			
 9e982edaab	ConfigWindow.cs	1131	internal-id	-				
 4a2a71605d	ConfigWindow.cs	1138	translate	P1	Toggle this title		切換此稱號	
 9c51fed62f	ConfigWindow.cs	1140	translate	P1	Right click to copy toggle command.		右鍵點擊以複製切換指令。	
-95da7c3ea5	ConfigWindow.cs	1142	preserve	-	{0}			
+1cc1882baf	ConfigWindow.cs	1142	preserve	-	{0}			
 a96452bb82	ConfigWindow.cs	1147	preserve	-	/honorific title toggle {0}			
 2b2f68dfac	ConfigWindow.cs	1152	translate	P1	Default Title		預設稱號	
 6e11e29f33	ConfigWindow.cs	1165	translate	P1	Use Random Titles	Titles=稱號#Addon:1480:0	使用隨機稱號	
-b781c3cf17	ConfigWindow.cs	1170	preserve	-	{0}			
+0fb186cc0c	ConfigWindow.cs	1170	preserve	-	{0}			
 3a3bc892e8	ConfigWindow.cs	1175	translate	P1	Using random titles allows your title to be picked from all titles that currently meet their conditions.		使用隨機稱號可從所有目前符合條件的稱號中隨機挑選。	
 9d9256031f	ConfigWindow.cs	1177	translate	P1	The selected random title will be locked in until its condition is no longer met, allowing another title to be picked.	Condition=條件#Addon:3625:0	選中的隨機稱號會維持鎖定，直到其條件不再符合時才會挑選下一個稱號。	
 5e208ec8b9	ConfigWindow.cs	1179	translate	P1	Using the '		使用「	
@@ -322,33 +328,36 @@ f46a3e6aa3	CustomTitle.cs	205	internal-id	-	MatchesConditionCheck:{0}			Performa
 13ecade409	CustomTitle.cs	244	translate	P0	Title is invalid.\nThis title will not be displayed.		稱號無效。\n此稱號將不會顯示。	
 1dc95e2d8c	CustomTitle.cs	251	parser	-	MareSynchronos			
 45e1358401	CustomTitle.cs	255	translate	P0	This title will not be accepted by {0} and will prevent syncing of your character.\nPlease do not use URLs in your title.		此稱號不會被 {0} 接受，並會導致你的角色無法同步。\n請勿在稱號中使用網址。	
-ad0b7eaf96	Gradient/GradientBuilder.cs	22	preserve	-	Preview Title			static field default preview text
-21e03e9607	Gradient/GradientBuilder.cs	86	log	-	Failed to get pair at position: {0}			
-8ca1150b53	Gradient/GradientBuilder.cs	103	internal-id	-	Generated Style			internal style name, never rendered
-ef620b66e6	Gradient/GradientBuilder.cs	157	internal-id	-	GradientBuilder			
-4218279978	Gradient/GradientBuilder.cs	159	translate	P1	Spread		均分	
-4317967a9d	Gradient/GradientBuilder.cs	171	translate	P1	Mode		模式	
-b83de6d52a	Gradient/GradientBuilder.cs	229	preserve	-	@ {0}%			
-e496899177	Gradient/GradientBuilder.cs	266	translate	P1	Delete Node	!node=採集點#glossary	刪除節點	
-7159f6a1ba	Gradient/GradientBuilder.cs	272	translate	P1	Position		位置	
-2aca54d06c	Gradient/GradientBuilder.cs	272	preserve	-	%.1f			
-6c0eba36c8	Gradient/GradientBuilder.cs	276	translate	P1	Colour		顏色	
-1716d1ef0c	Gradient/GradientBuilder.cs	296	translate	P1	Export Steps		匯出階數	
-596789e71b	Gradient/GradientBuilder.cs	302	translate	P1	Preview Animation Style		預覽動畫樣式	
-a75b84c675	Gradient/GradientBuilder.cs	302	preserve	-	{0}			
-7ca17b3532	Gradient/GradientBuilder.cs	304	preserve	-	{0}			
-565bcfd7c6	Gradient/GradientBuilder.cs	314	translate	P1	Preview Text		預覽文字	
-5e5e1f99e8	Gradient/GradientBuilder.cs	319	translate	P1	Preview Colour		預覽顏色	
-6495f1bf9b	Gradient/GradientBuilder.cs	342	translate	P1	Export JSON		匯出 JSON	
-ca9b89385e	Gradient/GradientBuilder.cs	344	preserve	-	00000			
-7d0eb2a406	Gradient/GradientBuilder.cs	354	translate	P1	Import Style		匯入樣式	
-c132d1cd89	Gradient/GradientBuilder.cs	359	preserve	-	00000			
-faa22fdbf5	Gradient/GradientBuilder.cs	382	internal-id	-	Import			internal style name, never rendered
-85901e6ab7	Gradient/GradientBuilder.cs	398	translate	P1	Export for Production		匯出為正式版格式	
-4e2eb577dd	Gradient/GradientBuilder.cs	408	translate	P1	Clear Preview		清除預覽	
-fa40265e17	Gradient/GradientBuilder.cs	412	translate	P1	Preview on Self	Self=自己#Addon:3991:0	在自己身上預覽	
-9cd1ba5278	Gradient/GradientBuilder.cs	432	internal-id	-				
-1ac221b536	Gradient/GradientBuilder.cs	438	preserve	-	@ {0}%			
+bf1c6be2e1	Gradient/GradientAnimationStyle.cs	11	translate	P1	Pulse		脈動	
+c40b15fd53	Gradient/GradientAnimationStyle.cs	12	translate	P1	Wave		波浪	
+3beec0a06c	Gradient/GradientAnimationStyle.cs	13	translate	P1	Static		靜態	
+ad0b7eaf96	Gradient/GradientBuilder.cs	22	preserve	-	Preview Title			static field fallback; localized on first Draw()
+21e03e9607	Gradient/GradientBuilder.cs	87	log	-	Failed to get pair at position: {0}			
+8ca1150b53	Gradient/GradientBuilder.cs	104	internal-id	-	Generated Style			internal style name, never rendered
+f190ed9364	Gradient/GradientBuilder.cs	160	translate	P1	Preview Title		預覽稱號	
+ef620b66e6	Gradient/GradientBuilder.cs	162	internal-id	-	GradientBuilder			
+4218279978	Gradient/GradientBuilder.cs	164	translate	P1	Spread		均分	
+4317967a9d	Gradient/GradientBuilder.cs	176	translate	P1	Mode		模式	
+b83de6d52a	Gradient/GradientBuilder.cs	234	preserve	-	@ {0}%			
+e496899177	Gradient/GradientBuilder.cs	271	translate	P1	Delete Node	!node=採集點#glossary	刪除節點	
+7159f6a1ba	Gradient/GradientBuilder.cs	277	translate	P1	Position		位置	
+2aca54d06c	Gradient/GradientBuilder.cs	277	preserve	-	%.1f			
+6c0eba36c8	Gradient/GradientBuilder.cs	281	translate	P1	Colour		顏色	
+1716d1ef0c	Gradient/GradientBuilder.cs	301	translate	P1	Export Steps		匯出階數	
+596789e71b	Gradient/GradientBuilder.cs	307	translate	P1	Preview Animation Style		預覽動畫樣式	
+a75b84c675	Gradient/GradientBuilder.cs	309	preserve	-	{0}			
+565bcfd7c6	Gradient/GradientBuilder.cs	319	translate	P1	Preview Text		預覽文字	
+5e5e1f99e8	Gradient/GradientBuilder.cs	324	translate	P1	Preview Colour		預覽顏色	
+6495f1bf9b	Gradient/GradientBuilder.cs	347	translate	P1	Export JSON		匯出 JSON	
+ca9b89385e	Gradient/GradientBuilder.cs	349	preserve	-	00000			
+7d0eb2a406	Gradient/GradientBuilder.cs	359	translate	P1	Import Style		匯入樣式	
+c132d1cd89	Gradient/GradientBuilder.cs	364	preserve	-	00000			
+faa22fdbf5	Gradient/GradientBuilder.cs	387	internal-id	-	Import			internal style name, never rendered
+85901e6ab7	Gradient/GradientBuilder.cs	403	translate	P1	Export for Production		匯出為正式版格式	
+4e2eb577dd	Gradient/GradientBuilder.cs	413	translate	P1	Clear Preview		清除預覽	
+fa40265e17	Gradient/GradientBuilder.cs	417	translate	P1	Preview on Self	Self=自己#Addon:3991:0	在自己身上預覽	
+9cd1ba5278	Gradient/GradientBuilder.cs	437	internal-id	-				
+1ac221b536	Gradient/GradientBuilder.cs	443	preserve	-	@ {0}%			
 702067e00d	Gradient/GradientSystem.cs	10	preserve	-	#{0:X2}{1:X2}{2:X2}			
 8e1630c50c	Gradient/GradientSystem.cs	47	translate	P1	Pride Rainbow		驕傲彩虹	wrapped at use: Gradient/GradientSystem.cs:132
 2a0b5b8db6	Gradient/GradientSystem.cs	47	preserve	-	5AMD6RsC7TMC8ksB92MB/HsA/5EA/6IA/7IA/8MA/9QA/+UA5+MEutAKjr0RYaoYNZYeCIMlAHlFAG9rAGaRAF23AFTdAkv9FkXnKj/RPjm8UjOmZi2QcymCcymCcymCcymCcymCcymCZi2QUjOmPjm8Kj/RFkXnAkv9AFTdAF23AGaRAG9rAHlFCIMlNZYeYaoYjr0RutAK5+ME/+UA/9QA/8MA/7IA/6IA/5EA/HsA92MB8ksB7TMC6RsC5AMD			base64 gradient data
@@ -406,30 +415,31 @@ d91b08c782	IpcProvider.cs	101	log	-	Report Local Title Changed: {0}
 e575d3b9eb	IpcProvider.cs	132	translate	P2	No Reported Data		沒有回報的資料	
 ddcc3352cf	IpcProvider.cs	136	translate	P2	Reported IPC Data		已回報的 IPC 資料	
 a1724fdef2	ListCache.cs	14	preserve	-	TerritoryType#{0}			fallback TerritoryType ID
-1228bb74cc	PerformanceMonitors.cs	39	preserve	-	{0}			
-b312aa66d5	PerformanceMonitors.cs	40	preserve	-	{0: 0.000}ms			ms numeric format
-4417a36d81	PerformanceMonitors.cs	41	preserve	-	{0}			
-122e8e9d4e	PerformanceMonitors.cs	44	preserve	-	{0}			
-1b4fd41360	PerformanceMonitors.cs	51	preserve	-	PerformanceMonitor.Draw			
-4e2c884a56	PerformanceMonitors.cs	53	translate	P2	Reset All		全部重設	
-1096ca717c	PerformanceMonitors.cs	59	translate	P2	Display Type	!Display Type=名牌樣式#Addon:7704:0	顯示類型	
-66555fde11	PerformanceMonitors.cs	59	preserve	-	{0}			
-53450abb35	PerformanceMonitors.cs	61	preserve	-	{0}			
-d3a1a7db47	PerformanceMonitors.cs	66	internal-id	-	performanceTable			
-5df2eee1e0	PerformanceMonitors.cs	67	translate	P2	Reset		重設	
-44e4b78890	PerformanceMonitors.cs	68	translate	P2	Key		索引鍵	
-ca1d4b7ac9	PerformanceMonitors.cs	69	translate	P2	Last Check		上次檢查	
-532fa08be6	PerformanceMonitors.cs	70	translate	P2	Average	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均	
-7400a78ae7	PerformanceMonitors.cs	71	translate	P2	Maximum		最大	
-1045bec6cf	PerformanceMonitors.cs	72	translate	P2	Per Second		每秒耗時	
-cda301f91b	PerformanceMonitors.cs	73	translate	P2	Count		次數	
-00317b6f85	PerformanceMonitors.cs	74	translate	P2	Hits per Second		每秒命中數	
-f1cb74df19	PerformanceMonitors.cs	81	preserve	-	{0}			
-e35b5511ff	PerformanceMonitors.cs	81	translate	P2	Reset		重設	
-d394c6cd10	PerformanceMonitors.cs	83	preserve	-	{0}			
-ba78472545	PerformanceMonitors.cs	93	preserve	-	{0}			
-4b167aafcc	PerformanceMonitors.cs	95	preserve	-	{0:F2}			
-98f59f01fd	PerformanceMonitors.cs	103	preserve	-	PerformanceMonitor.Draw			
+b23b8dfb3c	PerformanceMonitors.cs	38	translate	P1	Ticks		刻度	
+76edbe85c1	PerformanceMonitors.cs	39	translate	P1	Milliseconds		毫秒	
+1228bb74cc	PerformanceMonitors.cs	45	preserve	-	{0}			
+b312aa66d5	PerformanceMonitors.cs	46	preserve	-	{0: 0.000}ms			ms numeric format
+4417a36d81	PerformanceMonitors.cs	47	preserve	-	{0}			
+122e8e9d4e	PerformanceMonitors.cs	50	preserve	-	{0}			
+1b4fd41360	PerformanceMonitors.cs	57	preserve	-	PerformanceMonitor.Draw			
+4e2c884a56	PerformanceMonitors.cs	59	translate	P2	Reset All		全部重設	
+1096ca717c	PerformanceMonitors.cs	65	translate	P2	Display Type	!Display Type=名牌樣式#Addon:7704:0	顯示類型	
+66555fde11	PerformanceMonitors.cs	67	preserve	-	{0}			
+d3a1a7db47	PerformanceMonitors.cs	72	internal-id	-	performanceTable			
+5df2eee1e0	PerformanceMonitors.cs	73	translate	P2	Reset		重設	
+44e4b78890	PerformanceMonitors.cs	74	translate	P2	Key		索引鍵	
+ca1d4b7ac9	PerformanceMonitors.cs	75	translate	P2	Last Check		上次檢查	
+532fa08be6	PerformanceMonitors.cs	76	translate	P2	Average	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均	
+7400a78ae7	PerformanceMonitors.cs	77	translate	P2	Maximum		最大	
+1045bec6cf	PerformanceMonitors.cs	78	translate	P2	Per Second		每秒耗時	
+cda301f91b	PerformanceMonitors.cs	79	translate	P2	Count		次數	
+00317b6f85	PerformanceMonitors.cs	80	translate	P2	Hits per Second		每秒命中數	
+53450abb35	PerformanceMonitors.cs	87	preserve	-	{0}			
+e35b5511ff	PerformanceMonitors.cs	87	translate	P2	Reset		重設	
+f1cb74df19	PerformanceMonitors.cs	89	preserve	-	{0}			
+d394c6cd10	PerformanceMonitors.cs	99	preserve	-	{0}			
+4b167aafcc	PerformanceMonitors.cs	101	preserve	-	{0:F2}			
+98f59f01fd	PerformanceMonitors.cs	109	preserve	-	PerformanceMonitor.Draw			
 1255ef05c6	Plugin.cs	38	preserve	-	Honorific			
 21a8d7751f	Plugin.cs	42	preserve	-	40 53 55 57 41 56 48 81 EC ?? ?? ?? ?? 48 8B 84 24			
 8ada74980f	Plugin.cs	45	preserve	-	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 4C 89 44 24 ?? 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 7C 24			
@@ -525,8 +535,14 @@ cbc58f944b	Plugin.cs	768	log	-	Performing IPC Cleanup
 9f98eb8c5f	Plugin.cs	785	log	-	Removing Object#{0:X} from IPC. No longer visible.			
 849ce2b135	Plugin.cs	796	log	-	Dispose			
 ff8b271089	Plugin.cs	806	preserve	-	/honorific			
-0bb1a1a4db	TitleConditionType.cs	8	translate	P1	Class / Job	Class=職業#Addon:1008:0;Job=特職#Addon:804:0	職業 / 特職	wrapped at use: ConfigWindow.cs:783
-316c697642	TitleConditionType.cs	11	translate	P1	Role	Role=職能#Addon:2206:0	職能	wrapped at use: ConfigWindow.cs:783
-083163375c	TitleConditionType.cs	14	translate	P1	Gear Set	Gear Set=套裝#Addon:756:0	套裝	wrapped at use: ConfigWindow.cs:783
-7b5cc9b014	TitleConditionType.cs	17	translate	P1	Original Title		原始稱號	wrapped at use: ConfigWindow.cs:783
-d1b6f95689	TitleConditionType.cs	20	translate	P1	Location	Location=地點#Addon:416:0	地點	wrapped at use: ConfigWindow.cs:783
+0bb1a1a4db	TitleConditionType.cs	8	preserve	-	Class / Job			DescriptionAttribute metadata; UI uses GetDisplayName
+316c697642	TitleConditionType.cs	11	preserve	-	Role			DescriptionAttribute metadata; UI uses GetDisplayName
+083163375c	TitleConditionType.cs	14	preserve	-	Gear Set			DescriptionAttribute metadata; UI uses GetDisplayName
+7b5cc9b014	TitleConditionType.cs	17	preserve	-	Original Title			DescriptionAttribute metadata; UI uses GetDisplayName
+d1b6f95689	TitleConditionType.cs	20	preserve	-	Location			DescriptionAttribute metadata; UI uses GetDisplayName
+a19a4b8a69	TitleConditionType.cs	26	translate	P1	None		無	
+0f4a6d48a4	TitleConditionType.cs	27	translate	P1	Class / Job	Class=職業#Addon:1008:0;Job=特職#Addon:804:0	職業 / 特職	
+72bcd94661	TitleConditionType.cs	28	translate	P1	Role	Role=職能#Addon:2206:0	職能	
+128b791975	TitleConditionType.cs	29	translate	P1	Gear Set	Gear Set=套裝#Addon:756:0	套裝	
+961713480b	TitleConditionType.cs	30	translate	P1	Original Title		原始稱號	
+4ec99b57f6	TitleConditionType.cs	31	translate	P1	Location	Location=地點#Addon:416:0	地點	

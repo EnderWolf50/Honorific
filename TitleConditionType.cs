@@ -20,3 +20,15 @@ public enum TitleConditionType {
     [Description("Location")]
     Location,
 }
+
+public static class TitleConditionTypeExtensions {
+    public static string GetDisplayName(this TitleConditionType condition) => condition switch {
+        TitleConditionType.None => Loc.T("None"),
+        TitleConditionType.ClassJob => Loc.T("Class / Job"),
+        TitleConditionType.JobRole => Loc.T("Role"),
+        TitleConditionType.GearSet => Loc.T("Gear Set"),
+        TitleConditionType.Title => Loc.T("Original Title"),
+        TitleConditionType.Location => Loc.T("Location"),
+        _ => condition.ToString(),
+    };
+}

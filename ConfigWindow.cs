@@ -778,9 +778,9 @@ public class ConfigWindow : Window {
                 DrawTitleCommon(title, ref modified);
 
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X < 350 * ImGuiHelpers.GlobalScale ? ImGui.GetContentRegionAvail().X : 150 * ImGuiHelpers.GlobalScale);
-                if (ImGui.BeginCombo("##conditionType", Loc.T(title.TitleCondition.GetAttribute<DescriptionAttribute>()?.Description ?? $"{title.TitleCondition}"))) {
+                if (ImGui.BeginCombo("##conditionType", title.TitleCondition.GetDisplayName())) {
                     foreach (var v in Enum.GetValues<TitleConditionType>()) {
-                        if (ImGui.Selectable(Loc.T(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == title.TitleCondition)) {
+                        if (ImGui.Selectable(v.GetDisplayName(), v == title.TitleCondition)) {
                             if (title.TitleCondition != v) {
                                 title.TitleCondition = v;
                                 title.ConditionParam0 = 0;
@@ -819,10 +819,10 @@ public class ConfigWindow : Window {
                         ImGui.SameLine();
                         if (ImGui.GetContentRegionAvail().X < 180 * ImGuiHelpers.GlobalScale) ImGui.NewLine();
                         ImGui.SetNextItemWidth(-1);
-                        if (ImGui.BeginCombo("##conditionRole", Loc.T(selected.GetAttribute<DescriptionAttribute>()?.Description ?? $"{selected}"))) {
+                        if (ImGui.BeginCombo("##conditionRole", selected.GetDisplayName())) {
                             foreach (var v in Enum.GetValues<ClassJobRole>()) {
                                 if (v == ClassJobRole.None) continue;
-                                if (ImGui.Selectable(Loc.T(v.GetAttribute<DescriptionAttribute>()?.Description ?? $"{v}"), v == selected)) {
+                                if (ImGui.Selectable(v.GetDisplayName(), v == selected)) {
                                     title.ConditionParam0 = (int) v;
                                 }
                             }
@@ -965,18 +965,18 @@ public class ConfigWindow : Window {
                             if (title.LocationCondition.Ward == null) {
                                 previewName.Append(Loc.T("Any Ward"));
                             } else {
-                                previewName.Append($"w{title.LocationCondition.Ward + 1}");
+                                previewName.Append(Loc.F("w{0}", title.LocationCondition.Ward + 1));
                             }
 
                             if (title.LocationCondition.ShouldSerializePlot() && title.LocationCondition.Plot != null) {
                                 if (title.LocationCondition.IsApartment()) {
                                     previewName.Append(title.LocationCondition.Plot == -126 ? Loc.T("Sub") : Loc.T("Main"));
                                 } else {
-                                    previewName.Append($"p{title.LocationCondition.Plot + 1}");
+                                    previewName.Append(Loc.F("p{0}", title.LocationCondition.Plot + 1));
                                 }
                                 
                                 if (title.LocationCondition.ShouldSerializeRoom() && title.LocationCondition.Room != null) {
-                                    previewName.Append($"r{title.LocationCondition.Room}");
+                                    previewName.Append(Loc.F("r{0}", title.LocationCondition.Room));
                                 }
                             }
                             

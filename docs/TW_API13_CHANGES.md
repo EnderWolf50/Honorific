@@ -12,6 +12,7 @@
 ## Changes
 
 - Traditional Chinese (Taiwan) interface localization: added `Loc.cs`, embedded `Localization/zh-TW.json` (214 catalog entries) in `Honorific.csproj`, recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped player-facing UI, tooltip, warning, and chat strings in `Plugin.cs`, `ConfigWindow.cs`, `CharacterConfig.cs`, `CustomTitle.cs`, `IpcProvider.cs`, `PerformanceMonitors.cs`, `Gradient/GradientBuilder.cs`, and `Gradient/GradientSystem.cs` with `Loc.T`/`Loc.F` (active only when Dalamud's `UiLanguage == "tw"`, falling back to English otherwise). Hard-coded the manifest `Punchline` and `Description` in `Honorific.json`.
+- Traditional Chinese localization gap pass: added explicit `GetDisplayName` helpers with `Loc.T` for `TitleConditionType` (adding `None`), `ClassJobRole` (adding `None`, `Tank`, `Healer`, `DPS`, `Crafter`, `Gatherer`), `GradientAnimationStyle`, and `PerformanceMonitors.DisplayType` (`Milliseconds`, `Ticks`); localized compact housing location preview prefixes (`w{0}`, `p{0}`, `r{0}`) in `ConfigWindow.cs` and the initial `GradientBuilder.PreviewText` (`Preview Title`); expanded `Localization/zh-TW.json` to 226 entries.
 
 ## Build and package
 
@@ -43,6 +44,7 @@ Pending in the Taiwan client:
 - The configuration UI opens, and stored titles render on nameplates and inspection views.
 - The plugin commands, including animated-title and gradient behavior, against live client objects.
 - With Dalamud language set to `tw`, open `/honorific` and verify the configuration window (options, character title table, condition/location/gradient pickers, tooltips, warnings) and `/honorific` chat output display in Traditional Chinese; then switch Dalamud to English and verify the UI and chat output revert to English.
+- In `/honorific` under `tw`, verify the condition-type dropdown (`None`), job-role dropdown (`Tank`, `Healer`, `DPS`, `Crafter`, `Gatherer`), housing location combo preview (`w`/`p`/`r`), Gradient Builder default preview text and animation style dropdown, and debug performance monitor display-type dropdown render in Traditional Chinese.
 
 ## Rebase policy
 
